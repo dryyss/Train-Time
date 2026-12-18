@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+/*
+ * Système de design de Train Time (docs/05-design.md).
+ * Fond clair, grands blocs noirs, dégradé du logo en signature.
+ * Règle : le dégradé ne porte jamais de petit texte.
+ */
+
+@theme {
+  /* Couleurs relevées sur le logo */
+  --color-noir: #000000;
+  --color-fond: #f4f3ef;
+  --color-blanc: #ffffff;
+  --color-cyan: #0ed2e8;
+  --color-bleu: #2388fa;
+  --color-violet: #7e25f7;
+  --color-magenta: #d31bc3;
+  --color-rose: #e93295;
+  --color-orange: #ff9a3d;
+
+  /* Neutres dérivés du fond clair (contrastes vérifiés AA sur fond et sur blanc) */
+  --color-encre: #17171a; /* texte courant */
+  --color-gris: #55554f; /* texte secondaire : 7,0:1 sur le fond */
+  --color-trait: #d8d6ce; /* bordures */
+  --color-brume: #b9b7ae; /* texte secondaire sur noir : 10:1 */
+
+  /* États */
+  --color-erreur: #b3261e;
+  --color-succes: #17703a;
+
+  --font-titre: var(--font-archivo), 'Arial Black', Arial, sans-serif;
+  --font-texte: var(--font-inter), system-ui, 'Segoe UI', Arial, sans-serif;
+
+  --radius-bloc: 1.75rem;
+  --radius-carte: 1.25rem;
+
+  --degrade: linear-gradient(
+    100deg,
+    #0ed2e8 0%,
+    #2388fa 22%,
+    #7e25f7 45%,
+    #d31bc3 65%,
+    #e93295 82%,
+    #ff9a3d 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    --entete: 4.5rem;
+    scroll-padding-top: calc(var(--entete) + 0.75rem);
+  }
+
+  body {
+    background-color: var(--color-fond);
+    color: var(--color-encre);
+    font-family: var(--font-texte);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Focus toujours visible : contour bleu du logo, doublé de blanc pour rester lisible sur noir */
+  :focus-visible {
+    outline: 3px solid var(--color-bleu);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-blanc);
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-noir);
+    color: var(--color-blanc);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .photo-derive,
+    .bande-sports,
+    .texte-vivant,
+    .creneau-actif {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    .rail-sports {
+      overflow-x: auto;
+    }
+  }
+}
+
+/* Photos d'ambiance : lent travelling, bande qui défile, titre qui entre. */
+@keyframes derive {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes defile {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glisse-degrade {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pouls {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(14 210 232 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(14 210 232 / 0.45);
+  }
+}
+
+@utility photo-derive {
+  animation: derive 22s ease-in-out infinite alternate;
+}
+
+@utility bande-sports {
+  animation: defile 42s linear infinite;
+}
+
+@utility entree {
+  animation: monte 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility texte-vivant {
+  background-size: 220% 100%;
+  animation: glisse-degrade 7s linear infinite;
+}
+
+@utility creneau-actif {
+  animation: pouls 2.6s ease-in-out infinite;
+}
+
+/* Titres : Archivo italique, graisse 900, largeur 125 %, capitales (comme TRAIN TIME dans le logo) */
+@utility titre {
+  font-family: var(--font-titre);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Dégradé signature : en fond de forme ou de trait */
+@utility fond-degrade {
+  background-image: var(--degrade);
+}
+
+/* Dégradé en remplissage de texte : réservé aux très grands titres sur noir */
+@utility texte-degrade {
+  background-image: var(--degrade);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* évite que l'italique soit rogné à droite */
+  padding-right: 0.12em;
+}
+
+/* Chiffres alignés pour les heures et les prix */
+@utility chiffres {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Le scroll-padding du viewport suffit. Annule les scroll-mt trop courts pour l'en-tête fixe. */
+#contenu [id] {
+  scroll-margin-top: 0;
+}

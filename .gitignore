@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-e2e/
 out/
 build/
 coverage/
@@ -10,3 +11,23 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Tests
+playwright-report/
+test-results/
+blob-report/
+
+# Fichiers téléversés en local (photos, justificatifs)
+/media/
+/justificatifs/
+
+# Documents de travail gardés hors du dépôt (jamais poussés par le propriétaire)
+/pdf/
+/*.pdf
+/*.webp
+/LISEZ-MOI.md
+/train-time-reperes.md
+/logo/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json

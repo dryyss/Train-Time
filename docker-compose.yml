@@ -1,0 +1,24 @@
+# Base PostgreSQL locale pour le développement et les tests.
+# Elle remplace Neon tant que DATABASE_URL n'est pas renseignée dans .env.local.
+# Identifiants de développement uniquement : ne servent à rien d'autre.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: traintime-db
+    environment:
+      POSTGRES_USER: traintime
+      POSTGRES_PASSWORD: traintime
+      POSTGRES_DB: traintime
+    ports:
+      - '54329:5432'
+    volumes:
+      - traintime-db:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U traintime -d traintime']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  traintime-db:
