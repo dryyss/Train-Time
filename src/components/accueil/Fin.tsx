@@ -40,8 +40,8 @@ export function SectionListeAttente() {
             <TitreSection
               id="titre-liste"
               surNoir
-              surtitre="Liste d'attente"
-              titre="Sois prévenu de l'ouverture"
+              surtitre="Être prévenu de l'ouverture"
+              titre="Rejoins la liste d'attente"
               intro="Laisse ton e-mail : on t'écrira quand Train Time ouvrira. Rien d'autre."
             />
             <ul className="mt-8 space-y-3 text-brume">

@@ -7,6 +7,9 @@ import { Carte, Conteneur, TitreSection } from '@/components/ui'
 import { exigerUtilisateur } from '@/lib/auth'
 import { CHEMIN_BIENVENUE, compteAConfirmer } from '@/lib/comptes'
 
+/** Page protégée : toujours rendue à la demande, jamais préparée à la compilation, même sans fournisseur de connexion. */
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Bienvenue',
   robots: { index: false, follow: false },

@@ -6,6 +6,9 @@ import { NavigationEspace } from '@/components/espace/NavigationEspace'
 import { exigerUtilisateur } from '@/lib/auth'
 import { CHEMIN_BIENVENUE, compteAConfirmer } from '@/lib/comptes'
 
+/** Page protégée : toujours rendue à la demande, jamais préparée à la compilation, même sans fournisseur de connexion. */
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: { default: 'Ton espace', template: '%s | Ton espace Train Time' },
   robots: { index: false, follow: false },
