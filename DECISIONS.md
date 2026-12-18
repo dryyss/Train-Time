@@ -99,3 +99,23 @@ Les décisions de produit prises pendant la nuit sont ajoutées ci-dessous au fi
 | N° | Décision | Raison |
 | --- | --- | --- |
 | P17 | Aucun taux de commission ni prix chiffré n'est écrit sur le site public. | Les taux sont des propositions à confirmer et doivent rester des réglages. Le site dit : commission sur les séances, réduite pour les clients amenés par le coach, taux annoncés avant l'ouverture. |
+
+### Demandes d'Andrys le 18 décembre au matin
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P18 | Badges des coachs fondés uniquement sur des faits vérifiables : pièces contrôlées, assurance contrôlée, coach fondateur (attribué par un administrateur), nouveau (vérifié depuis moins de 30 jours). Pas de « top coach » ni de « réponse rapide ». | Demande d'Andrys. Les badges d'activité demandent des données qui n'existent pas encore. |
+| P19 | Les spécialistes (diététicien, psychologue, préparateur mental) sont référencés, trouvés et réservés comme les coachs, dans la même collection, avec un champ `metier`. Prévu en V2 dans le dossier, avancé à la demande d'Andrys. | Demande d'Andrys. |
+| P20 | Diététicien et psychologue : numéro RPPS obligatoire, contrôlé à la main par l'administrateur. Le mot « nutritionniste » n'est pas utilisé. | Titres protégés. Le contrôle automatique sur l'Annuaire Santé reste à faire. |
+| P21 | Commission des spécialistes : réglage à part, 0 % par défaut. | Le business model prévoit que la consultation d'un spécialiste est réglée sans prélèvement. L'abonnement spécialiste n'est pas construit. |
+| P22 | Aucune donnée de santé n'est collectée : pas de motif de consultation, pas de pathologie, pas d'objectif de santé. | Hébergement de données de santé non prévu. |
+| P23 | Le Programme Duo (un coach et un spécialiste pour le même client) reste présenté sur le site, sans être construit dans l'application. | Hors périmètre, et règles à valider par l'avocat. |
+
+### Pages de contenu du site public (agent `dev-frontend`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P24 | Titre principal de `/devenir-coach` : « Des clients, un agenda, un paiement en ligne », et non « un paiement protégé » comme le propose `docs/seo/plan-de-contenu.md`. | « Protégé » est proche de « garantie » (décision P03). À rétablir si l'avocat valide le terme. |
+| P25 | Programme « coach fondateur » présenté sur `/devenir-coach` comme prévu et à confirmer par écrit avant la bêta (badge, mise en avant, Coach Pro offert la première année), sans nombre de places ni prix de Coach Pro. | Décrit dans `docs/02-business-plan.md`, mais encore une proposition. |
+| P26 | `/programme-duo` ne reprend pas « aucune commission sur ses consultations » pour le professionnel de la nutrition, et `/comment-ca-marche` décrit les trois niveaux d'annulation sans délai ni pourcentage. | Décision P17 : aucun taux ni prix sur le site public tant qu'ils ne sont pas arrêtés. |
+| P27 | Les six pages de contenu (`/comment-ca-marche`, `/devenir-coach`, `/sports`, `/programme-duo`, `/a-propos`, `/bientot`) n'ont qu'un fil d'Ariane en données structurées et suivent la variable `SITE_INDEXABLE`. La liste des familles de sports est un fichier de données, sans page par sport ni par ville. | Décisions P08 et P11. |

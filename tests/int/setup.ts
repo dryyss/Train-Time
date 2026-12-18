@@ -14,3 +14,5 @@ if (!['127.0.0.1', 'localhost', 'postgres'].includes(hote)) {
 
 process.env.DATABASE_URL = url
 process.env.PAYLOAD_SECRET = process.env.PAYLOAD_SECRET ?? 'secret-de-test-sans-valeur'
+// Base de test jetable : la synchronisation du schéma ne demande jamais de confirmation.
+process.env.PAYLOAD_FORCE_DRIZZLE_PUSH = 'true'

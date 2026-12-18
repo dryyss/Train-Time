@@ -2,17 +2,19 @@
 
 ## Le logo
 
-Un double T traversé par une aiguille de chrono, posé sur une forme au dégradé multicolore. Le mot TRAIN est en blanc ou en noir selon le fond, le mot TIME reprend le dégradé.
+Deux T italiques traversés par une aiguille de chrono, dans une forme arrondie au dégradé. Le mot TRAIN est blanc sur fond noir et noir sur fond clair. Le mot TIME reprend le dégradé. Les titres du site utilisent la même police : Archivo, italique, graisse 900, largeur 125 %.
 
-Trois découpes sont dans le dossier `public/logo/` :
+Le dessin est vectoriel. Il reprend le signe retenu et remplace l'image générée par une IA. Les fichiers d'origine sont dans `logo/original/`. Le générateur est `logo/src/build.py`. Le dépôt de la marque reste à faire.
 
 | Fichier | Usage |
 | --- | --- |
-| logo-fond-noir.png | Logo complet, à poser sur un bloc noir |
+| symbole.svg | Symbole seul, fond transparent |
+| logo.svg | Logo complet, TRAIN en noir, fond transparent |
+| logo-fond-noir.svg et .png | Logo complet sur fond noir |
+| logo-fond-clair.svg et .png | Logo complet sur le fond clair |
 | symbole-fond-noir.png | Symbole seul, sur fond noir |
-| logo-icon.png | Icône d'application, carré noir aux coins arrondis |
-
-À prévoir : une version vectorielle (SVG) et une version sur fond clair. Le logo a été généré avec une IA, les droits et la possibilité de le déposer sont à vérifier avant le dépôt de la marque.
+| symbole-fond-clair.png | Symbole seul, sur le fond clair |
+| logo-icon.svg et .png | Icône, carré aux coins arrondis |
 
 ## Les couleurs
 

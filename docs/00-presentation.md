@@ -145,7 +145,7 @@ Le logo retenu est un double T traversé par une aiguille de chrono, sur un dég
 | Typographie | Archivo en italique large et épaisse pour les titres, Inter pour le texte |
 | Plateforme | Application web utilisable sur mobile au lancement, applications iOS et Android ensuite |
 | Technique | Next.js, Payload CMS, PostgreSQL, Stripe Connect pour les paiements, hébergement Vercel, données en Europe |
-| Logo | Généré avec une IA : les droits et la possibilité de le déposer sont à vérifier [À CONFIRMER] |
+| Logo | Dessin vectoriel (double T, aiguille, dégradé). Le dépôt de la marque reste à faire [À CONFIRMER] |
 
 ## Où en est le projet
 

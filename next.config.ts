@@ -5,8 +5,12 @@ const nextConfig: NextConfig = {
   // Les parcours Playwright compilent dans un dossier à part (voir playwright.config.ts).
   distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
+  experimental: {
+    // Téléversement des justificatifs par action serveur (4 Mo par fichier, limite de Vercel : 4,5 Mo).
+    serverActions: { bodySizeLimit: '5mb' },
+  },
   images: {
-    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/logo/**' }],
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/logo/**' }, { pathname: '/photos/**' }],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

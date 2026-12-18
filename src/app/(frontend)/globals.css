@@ -49,6 +49,8 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    --entete: 4.5rem;
+    scroll-padding-top: calc(var(--entete) + 0.75rem);
   }
 
   body {
@@ -84,7 +86,89 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
+    .photo-derive,
+    .bande-sports,
+    .texte-vivant,
+    .creneau-actif {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    .rail-sports {
+      overflow-x: auto;
+    }
   }
+}
+
+/* Photos d'ambiance : lent travelling, bande qui défile, titre qui entre. */
+@keyframes derive {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes defile {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glisse-degrade {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pouls {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(14 210 232 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(14 210 232 / 0.45);
+  }
+}
+
+@utility photo-derive {
+  animation: derive 22s ease-in-out infinite alternate;
+}
+
+@utility bande-sports {
+  animation: defile 42s linear infinite;
+}
+
+@utility entree {
+  animation: monte 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility texte-vivant {
+  background-size: 220% 100%;
+  animation: glisse-degrade 7s linear infinite;
+}
+
+@utility creneau-actif {
+  animation: pouls 2.6s ease-in-out infinite;
 }
 
 /* Titres : Archivo italique, graisse 900, largeur 125 %, capitales (comme TRAIN TIME dans le logo) */
@@ -119,4 +203,9 @@
 @utility chiffres {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
+}
+
+/* Le scroll-padding du viewport suffit. Annule les scroll-mt trop courts pour l'en-tête fixe. */
+#contenu [id] {
+  scroll-margin-top: 0;
 }

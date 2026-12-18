@@ -36,6 +36,8 @@ export default defineConfig({
       PAYLOAD_SECRET: process.env.PAYLOAD_SECRET ?? 'secret-e2e-sans-valeur',
       NEXT_PUBLIC_SITE_URL: baseURL,
       NEXT_DIST_DIR: '.next-e2e',
+      // Base jetable : pas de question au moment de synchroniser le schéma.
+      PAYLOAD_FORCE_DRIZZLE_PUSH: 'true',
     },
   },
 })
