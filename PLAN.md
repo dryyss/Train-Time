@@ -17,7 +17,7 @@ Une case n'est cochée que lorsque le travail est compilé, testé et poussé. L
 - [x] Vitest, Playwright, ESLint, vérification des types
 - [x] Intégration continue GitHub Actions
 - [ ] Composants de base du système de design (`designer`, `dev-frontend`)
-- [ ] Intégration continue verte sur GitHub
+- [x] Intégration continue verte sur GitHub
 
 ## Phase 2. Site public et liste d'attente
 
@@ -71,9 +71,9 @@ Une case n'est cochée que lorsque le travail est compilé, testé et poussé. L
 
 ## En parallèle (sans dépendance au code)
 
-- [ ] `commercial` : `docs/marche/`, `docs/commercial/`, `docs/campagnes/`
-- [ ] `seo-geo` : `docs/seo/`
-- [ ] `conformite` : `docs/juridique/`
+- [x] `commercial` : `docs/marche/`, `docs/commercial/`, `docs/campagnes/`
+- [x] `seo-geo` : `docs/seo/` (réglages dans le code : phase 2)
+- [x] `conformite` : `docs/juridique/`
 
 ## Hors périmètre cette nuit
 

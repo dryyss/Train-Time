@@ -14,7 +14,15 @@ Aucun blocage n'a arrêté le travail : chaque service manquant a un remplaçant
 
 | N° | Sujet | État | Suite |
 | --- | --- | --- | --- |
-| B01 | Outil GitHub (`gh`) non connecté | Sans effet sur le travail : `git push` passe par les identifiants enregistrés de Git. | Rien à faire, sauf pour ouvrir des demandes de fusion depuis la ligne de commande |
+| B01 | Envoi vers GitHub en HTTPS refusé (erreur 403) | Les identifiants HTTPS enregistrés sont ceux du compte `bys-dev`. Contourné sans mot de passe : envoi par SSH avec la clé du compte `dryyss` (décision D20). L'outil `gh` n'est pas connecté. | Vérifier que ce réglage te convient |
 | B02 | Stockage des fichiers en production | Les photos et les justificatifs sont écrits sur le disque local. Sur Vercel, le disque n'est pas conservé. | Choisir un stockage privé (les justificatifs ne doivent jamais avoir d'adresse publique) et brancher l'adaptateur Payload |
 
-Les blocages rencontrés pendant les phases sont ajoutés ci-dessous.
+## Blocages rencontrés pendant la nuit
+
+| N° | Sujet | État | Suite |
+| --- | --- | --- | --- |
+| B03 | Légifrance inaccessible aux agents (erreur 403) | Aucun article de loi n'a été relu dans son texte officiel. Chaque référence de `docs/juridique/risques.md` porte la mention « Lu », « Extrait » ou « À vérifier ». | Relecture par l'avocat |
+| B04 | Société non créée | Raison sociale, SIRET, siège, directeur de la publication et médiateur sont en `[À COMPLÉTER]` dans les pages légales. **La liste d'attente ne doit pas être mise en ligne avant.** | Créer la société, compléter les mentions |
+| B05 | Nom de domaine non choisi | Le site utilise `NEXT_PUBLIC_SITE_URL`. | Choisir le domaine |
+| B06 | Pages de Superprof illisibles par les agents (erreur 403), page de tarifs de TrainMe introuvable | Les chiffres Superprof sont repris du dossier et marqués « non relus ». | Relecture manuelle |
+| B07 | Aucune statistique publique n'isole le coaching individuel | La taille du marché reste une estimation. | Sondage des coachs, puis mesure sur la bêta |

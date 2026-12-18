@@ -20,6 +20,13 @@ Chaque ligne est à valider par Andrys. Quand un choix se présentait, l'option 
 | D07 | Node.js 24 est téléchargé par pnpm pour ce projet seulement (champ `devEngines` de `package.json`). Rien n'est installé pour toute la machine. | Payload 3.97 exige Node 22.23.5 ou plus, la machine a Node 22.12. | Mettre à jour Node sur la machine, puis retirer `devEngines` |
 | D08 | L'installation du navigateur de test Playwright a supprimé une ancienne version de Chromium du cache Playwright de la machine (comportement normal de l'outil). | Effet de bord de `playwright install`. | `pnpm exec playwright install` dans le projet qui en a besoin |
 
+## Git
+
+| N° | Décision | Raison | Pour revenir en arrière |
+| --- | --- | --- | --- |
+| D20 | Les envois vers GitHub passent par SSH (`git remote set-url --push`). L'adresse de lecture reste celle donnée par le propriétaire. | Les identifiants HTTPS enregistrés sur la machine sont ceux du compte `bys-dev`, refusé par le dépôt (erreur 403). La clé SSH de la machine est celle du compte `dryyss`, propriétaire du dépôt. Aucun mot de passe saisi, aucun identifiant lu. | `git remote set-url --push origin https://github.com/dryyss/Train-Time.git` |
+| D21 | Les modifications faites cette nuit par une autre session sur `docs/00-presentation.md`, `docs/05-design.md` et le dossier `logo/` ne sont ni annulées ni validées par moi. Seuls les SVG à jour sont recopiés dans `public/logo/`. | Ce travail n'est pas le mien. | Valider ces deux fichiers à la main |
+
 ## Technique
 
 | N° | Décision | Raison |
@@ -39,3 +46,47 @@ Chaque ligne est à valider par Andrys. Quand un choix se présentait, l'option 
 ## Produit (propositions à confirmer)
 
 Les décisions de produit prises pendant la nuit sont ajoutées ci-dessous au fil des phases.
+
+### Venues de l'agent `conformite` (détail dans `docs/juridique/`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P01 | Texte d'accord de la liste d'attente, version `2026-12-v1` : « J'accepte que Train Time utilise les informations de ce formulaire pour me prévenir par e-mail de l'ouverture du service. Je peux me désinscrire à tout moment. » | Une seule finalité. Conséquence : le sondage des coachs ne peut pas être envoyé aux inscrits sans un second accord. |
+| P02 | Mention « Inscription réservée aux personnes de 18 ans ou plus » sous le formulaire. | Comptes réservés aux majeurs au lancement. |
+| P03 | Le mot « certifié » n'est pas utilisé dans l'interface. On écrit « diplôme et carte professionnelle contrôlés ». Même prudence pour « séquestre », « garantie » et « tiers de confiance ». | À valider par l'avocat avant d'employer ces mots. |
+| P04 | Pas de bandeau cookies. | Aucun traceur non nécessaire n'est posé. |
+| P05 | Non construit cette nuit, même si la liste MVP le prévoit : réservation pour un enfant, champs touchant à la santé, messagerie. | Avis de l'avocat nécessaire d'abord (mineurs, données de santé). |
+| P06 | Le document remis après paiement s'appelle « reçu », pas « facture ». | La facturation n'est pas validée. |
+| P07 | Durées de conservation proposées : liste d'attente 3 ans, empreinte de l'adresse IP 30 jours. | Propositions à confirmer. |
+
+### Venues de l'agent `seo-geo` (détail dans `docs/seo/`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P08 | Le site entier est en `noindex` tant que la variable `SITE_INDEXABLE` ne vaut pas `true`. | Rien n'est référencé sans l'accord du propriétaire. |
+| P09 | Les pages légales restent en `noindex` tant qu'elles sont des brouillons. | Ne pas faire référencer un texte non validé. |
+| P10 | Données structurées `FAQPage` sur la seule page des questions fréquentes. Aucun balisage d'avis ni de note. | Google n'affiche plus les résultats enrichis de questions fréquentes depuis mai 2026 (vérifié par l'agent). Pas de vrais avis. |
+| P11 | Adresse d'une fiche coach : `/coachs/[adresse-du-coach]`. Les pages sport et ville ne sont pas créées cette nuit. | Une page locale n'existe que s'il y a de vrais coachs à y afficher (seuil proposé : 3). |
+
+### Venues de l'agent `commercial` (détail dans `docs/marche/`, `docs/commercial/`, `docs/campagnes/`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P12 | Trois concurrents ajoutés à l'étude : Ownsport, Domicil'Gym, Groupe Réussite. | Absents du business plan, présents sur le coaching à domicile. |
+| P13 | Seuils de décision du sondage : 12 coachs sur 20 ou plus acceptent 15 %, on garde ; 8 à 11, on prépare une variante ; plus de la moitié refuse, le prévisionnel est à refaire. | Proposition, pour que le sondage débouche sur une décision. |
+| P14 | Les taux de commission sont entre crochets dans les brouillons de campagne. La publication 7 et l'e-mail 2 ne partent pas tant que les taux ne sont pas arrêtés. | Les prix sont encore des propositions. |
+| P15 | Budget Instagram de 500 € réparti en 350 € (élèves) et 150 € (coachs), du 16 août au 5 septembre 2027. | Proposition cohérente avec les 1 200 € du business plan. |
+| P16 | La fin du service de TrainMe pour les particuliers n'est pas utilisée comme accroche. | Sobriété, et information à revérifier. |
+
+**Écarts avec le business plan relevés par l'agent (le business plan n'a pas été modifié) :**
+
+1. TrainMe annonce sur son site la fin de son service pour les particuliers : plus de nouveaux achats à partir du 4 janvier 2027. Le business plan le décrit encore comme un concurrent direct.
+2. La CCI Paris Île-de-France cite 65 % de Franciliens pratiquants, le business plan applique le taux national de 61 %.
+3. Quatre acteurs du coaching à domicile mettent en avant le crédit d'impôt de 50 %. Train Time ne le prévoit qu'en V3 : ce risque manque au tableau des risques.
+4. Le paiement après la séance sans abonnement existe déjà chez un concurrent : ce n'est pas un argument distinctif à lui seul.
+
+### Site public
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P17 | Aucun taux de commission ni prix chiffré n'est écrit sur le site public. | Les taux sont des propositions à confirmer et doivent rester des réglages. Le site dit : commission sur les séances, réduite pour les clients amenés par le coach, taux annoncés avant l'ouverture. |
