@@ -119,3 +119,72 @@ Les décisions de produit prises pendant la nuit sont ajoutées ci-dessous au fi
 | P25 | Programme « coach fondateur » présenté sur `/devenir-coach` comme prévu et à confirmer par écrit avant la bêta (badge, mise en avant, Coach Pro offert la première année), sans nombre de places ni prix de Coach Pro. | Décrit dans `docs/02-business-plan.md`, mais encore une proposition. |
 | P26 | `/programme-duo` ne reprend pas « aucune commission sur ses consultations » pour le professionnel de la nutrition, et `/comment-ca-marche` décrit les trois niveaux d'annulation sans délai ni pourcentage. | Décision P17 : aucun taux ni prix sur le site public tant qu'ils ne sont pas arrêtés. |
 | P27 | Les six pages de contenu (`/comment-ca-marche`, `/devenir-coach`, `/sports`, `/programme-duo`, `/a-propos`, `/bientot`) n'ont qu'un fil d'Ariane en données structurées et suivent la variable `SITE_INDEXABLE`. La liste des familles de sports est un fichier de données, sans page par sport ni par ville. | Décisions P08 et P11. |
+
+### Liste d'attente, connexion et comptes (agent `dev-backend`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P28 | Liste d'attente : la limite de 5 envois par heure est vérifiée avant le doublon, et un doublon reçoit la même réponse qu'une inscription. | La réponse ne révèle jamais si un e-mail est déjà inscrit. |
+| P29 | Liste d'attente : un horodatage d'affichage absent ou incohérent laisse passer l'envoi. | Ne pas perdre l'inscription d'une vraie personne dont l'horloge est décalée. Le champ piège reste actif. |
+| P30 | La désinscription de la liste d'attente n'est pas construite : seule la suppression par un administrateur existe. | Aucun e-mail n'est envoyé pour l'instant. À construire avant le premier envoi. |
+| P31 | `APP_BASE_URL` est exigée pour activer Auth0, alors que le SDK la rend facultative. | Éviter une adresse de retour devinée à partir de la requête. |
+| P32 | Une session Auth0 sans e-mail est traitée comme non connectée. Deux identifiants avec le même e-mail ne sont jamais fusionnés. | Fusionner deux comptes sur la foi d'un e-mail ouvrirait la porte à une prise de compte. |
+| P33 | Bornes du tarif d'une séance (5 € à 1 000 €) et de sa durée (15 à 240 minutes) écrites dans la collection `coachs`. | Garde-fous de saisie, pas des prix. **À valider** au regard de la règle « les prix sont des réglages ». |
+| P34 | Un coach vérifié peut modifier son profil sans nouvelle vérification. Le métier et le numéro RPPS sont verrouillés dès l'envoi du dossier. Un coach suspendu ne peut plus rien modifier. | Ne pas retirer un coach de la liste à chaque retouche, sans laisser changer ce qui a été contrôlé. |
+| P35 | Le coach voit le statut et le commentaire de ses pièces, jamais le fichier. 20 pièces au maximum, 8 Mo par pièce, PDF ou image. Le nom d'origine du fichier n'est pas gardé. | Limiter l'exposition des justificatifs. |
+| P36 | Le numéro RPPS n'est contrôlé que sur sa forme (11 chiffres). Ni l'assurance ni la carte professionnelle n'ont de date de fin de validité. | Le contrôle dans l'annuaire officiel et le suivi des échéances restent à construire. L'inscription des diététiciens au RPPS est à vérifier. |
+| P37 | Le lieu « cabinet » est ouvert à tous les métiers. « Salle du client » est réservé aux coachs sportifs. | Un préparateur mental ou un coach peut recevoir dans un local. |
+
+### Réservations, recherche et avis (agent `dev-backend`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P38 | Un élève ne peut pas avoir plus de 3 réservations non payées en même temps. Un créneau non payé est gardé 30 minutes, puis libéré. | Empêcher de bloquer l'agenda d'un coach sans payer. Ce sont des paramètres avec valeur par défaut, pas encore des réglages de l'administration. |
+| P39 | Rayon de recherche par défaut : 30 km autour de la commune choisie. | Paramètre avec valeur par défaut, à ajuster après les premiers retours. |
+| P40 | Une fois la séance commencée, plus personne ne peut l'annuler : il reste le litige. Confirmer une séance exige qu'elle ait commencé. | Éviter un remboursement automatique sur une séance en cours ou passée. |
+| P41 | Un litige peut être ouvert sur une séance commencée, ou terminée depuis moins que le délai de validation automatique (48 h par défaut, réglage). | Aligné sur le moment où le versement part au professionnel. |
+| P42 | Un paiement arrivé après l'expiration du créneau est accepté si le créneau est resté libre. Sinon il est journalisé comme anomalie et signalé à rembourser. | Ne jamais garder l'argent d'une séance qui n'aura pas lieu. |
+| P43 | Dans l'administration, réservations, paiements et litiges ne se suppriment pas, le journal des paiements est en lecture seule, et un avis ne peut être que masqué (motif obligatoire), jamais réécrit. | Traçabilité, et aucun avis modifié par la plateforme. |
+| P44 | La règle d'annulation applicable est figée dans la réservation au moment où elle est créée. | Un changement de réglage ne modifie pas les conditions d'une séance déjà réservée. |
+| P45 | L'adresse du cabinet vient de la fiche du professionnel et n'est montrée à l'élève qu'après paiement. L'adresse, le message et le nom de l'élève sont cachés au professionnel tant que la réservation n'est pas payée. | Limiter la circulation des données personnelles avant engagement. |
+| P46 | L'origine « client apporté par le coach » est décidée par le serveur, jamais par un champ de formulaire. | Elle change le taux de commission. |
+
+### Comptes, espace et dossier professionnel (agent `dev-frontend`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| C01 | L'écran de première connexion est à `/connexion/bienvenue`, hors de `/espace`. La mise en page de `/espace` y renvoie tant que la majorité et les conditions ne sont pas confirmées. | Une seule règle protège tout `/espace`, y compris les pages des autres parcours, sans boucle de redirection. |
+| C02 | Sans session, toute page de `/espace` renvoie vers `/connexion?retour=/espace` : après la connexion, on arrive au tableau de bord, pas sur la page demandée. | La protection est dans la mise en page, qui ne connaît pas l'adresse demandée. Choix le plus sûr : aucune page de l'espace ne peut être oubliée. |
+| C03 | Version des conditions acceptées : `2026-12-brouillon` (constante de `src/lib/comptes`). L'écran dit que les conditions sont un brouillon en cours de validation et que l'accord sera redemandé. | Aucun texte de conditions n'existe encore. À la publication du texte définitif, changer la version et redemander l'accord. |
+| C04 | Choisir « Je suis coach ou spécialiste » à la première connexion ne donne pas le rôle `coach` : il vient avec l'enregistrement du profil. | Pas de rôle sans profil. |
+| C05 | La photo de profil n'est pas proposée dans le parcours d'inscription. | Aucune fonction serveur ne permet à un professionnel de déposer une image dans `media` : à construire côté backend. |
+| C06 | Le formulaire de justificatifs limite chaque fichier à 4 Mo (navigateur et serveur), alors que la collection accepte 8 Mo. | Limite d'un envoi par action serveur chez l'hébergeur (4,5 Mo). |
+| C07 | Sur une base sans aucun sport, l'étape « Séances et tarif » crée le catalogue de départ (`initialiserSports`, idempotent). | Une base neuve (tests de parcours) n'a pas de catalogue : un coach sportif ne pourrait pas finir son profil. |
+| C08 | Le rayon de déplacement est exigé dès que « au domicile du client » est coché, et le texte d'un lieu décoché (salles, adresse du cabinet) est effacé. | Ne pas garder une adresse ou une déclaration qui ne sert plus. |
+| C09 | Les parcours Playwright des comptes utilisent une identité de démonstration par projet (`coach` sur ordinateur, `coach-bis` sur téléphone) et s'adaptent à l'état laissé par le passage précédent. | Les identités de démonstration sont réutilisées et la base de test n'est pas vidée. |
+
+### Administration (agent `dev-backend`, lot back-office)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| A01 | Valider un diététicien ou un psychologue exige une case cochée par l'administrateur (« l'avocat a validé le cadre, le RPPS est contrôlé sur l'Annuaire Santé »). Sans elle, l'action est refusée. | Blocage B10 : ne vérifier aucun spécialiste de santé avant l'avis de l'avocat. L'avertissement seul ne suffisait pas. |
+| A02 | « Valider le dossier » n'est possible que depuis « en attente » ou « suspendu » (levée de suspension). « Refuser » seulement depuis « en attente », « Suspendre » seulement depuis « vérifié ». Motif obligatoire (10 caractères au minimum) pour refuser et pour suspendre. | Un brouillon ou un dossier refusé doit être renvoyé par le professionnel. Chaque décision garde son motif. |
+| A03 | Les champs « Statut » des fiches (coach, justificatif, litige) restent modifiables à la main dans l'administration, en plus des boutons. | L'écran connecté n'a pas pu être essayé dans un navigateur (aucun compte administrateur créé). À passer en lecture seule une fois les boutons essayés. |
+| A04 | Dans la liste des professionnels, la colonne de date est « Mis à jour le ». | Il n'existe pas de champ « date de dépôt » : l'envoi en vérification est la dernière modification du dossier. |
+| A05 | La carte « Commissions » de l'accueil additionne la commission des réservations payées et non annulées. Les montants encaissés, remboursés et versés viennent du journal des paiements (mouvements réussis, simulation comprise). | Le journal ne porte pas la commission. Aucun chiffre calculé autrement que par lecture en base. |
+| A06 | L'export de la liste d'attente est un CSV au séparateur point-virgule, sans l'empreinte IP, avec les cellules commençant par `=`, `+`, `-`, `@` préfixées d'une apostrophe. | Lecture directe dans un tableur en français, sans exécution de formule. |
+| A07 | Les actions d'écriture de l'administration refusent une demande dont l'origine annoncée n'est pas celle du site. | Protection supplémentaire contre une demande forgée depuis un autre site. |
+
+### Paiement de bout en bout, tâches planifiées, espace professionnel (agents `dev-backend` et `dev-frontend`)
+
+| N° | Décision | Raison |
+| --- | --- | --- |
+| P47 | Litige tranché par un remboursement : la réservation garde le statut « litige » avec le montant remboursé, et c'est le litige qui porte l'issue. | Aucun statut « remboursée après litige » n'existe dans la collection. À revoir si l'affichage prête à confusion. |
+| P48 | Annulation tardive par l'élève : la part du professionnel sur la somme non remboursée lui est versée, au taux de commission figé à la réservation. | Sans cela, la somme gardée ne revenait à personne. **À valider** : c'est une règle commerciale. |
+| P49 | Un remboursement refusé par le prestataire n'annule pas l'annulation : il est rejoué par la tâche planifiée. Après une décision de litige, rien n'est rejoué seul, l'administrateur réessaie. | Ne jamais annoncer un remboursement qui n'est pas parti, ni en lancer deux. |
+| P50 | La route des événements de paiement répond 500 sur une panne passagère et 503 sans prestataire. Les routes des tâches répondent 503 sans `CRON_SECRET`, 401 avec un mauvais secret. | Stripe renvoie l'événement au lieu de le perdre. Aucune tâche ne tourne sans secret. |
+| P51 | `vercel.json` ne déclare qu'une tâche, une fois par jour à 5 h (UTC), qui lance toutes les tâches. | L'offre gratuite de Vercel refuse un déploiement avec une tâche plus fréquente (documentation lue le 18 décembre 2026). Passer à 15 minutes demande l'offre payante : d'ici là, un créneau non payé est quand même libéré à l'heure, seule la remise en ordre des statuts attend. |
+| P52 | Les fiches de démonstration (`pnpm seed:demo`, 12 professionnels fictifs) sont refusées hors base locale. Leurs numéros RPPS sont fictifs. | Jamais de faux professionnels sur une base réelle. |
+| P53 | Les e-mails (12 modèles) sont rédigés mais écrits dans la console : aucun adaptateur d'envoi n'est branché. | Règle de la mission : rien n'est envoyé. |
+| P54 | Le reçu est lisible par l'élève et par le professionnel de la réservation. | Les deux en ont besoin pour leur comptabilité. |
+| P55 | Espace professionnel : seul le statut « vérifié » ouvre l'activité, donc un professionnel suspendu ne voit plus ses revenus passés. Le client est affiché par son prénom seul. Un avis retiré par Train Time reste visible du professionnel, sans réponse possible. | Prudence. **À valider** pour le professionnel suspendu, qui doit pouvoir retrouver ses revenus. |

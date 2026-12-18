@@ -97,8 +97,10 @@ export const Justificatifs: CollectionConfig = {
   slug: 'justificatifs',
   labels: { singular: 'Justificatif', plural: 'Justificatifs' },
   admin: {
-    group: 'Comptes',
+    group: 'Professionnels',
     defaultColumns: ['coach', 'type', 'statut', 'createdAt'],
+    description:
+      'Pièces privées des professionnels. Seul un administrateur connecté peut ouvrir un fichier. Le contrôle se fait aussi depuis la fiche du professionnel.',
   },
   access: {
     create: adminSeulement,

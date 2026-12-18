@@ -15,6 +15,8 @@ export const Utilisateurs: CollectionConfig = {
     group: 'Comptes',
     useAsTitle: 'email',
     defaultColumns: ['email', 'prenom', 'nom', 'roles', 'suspendu'],
+    listSearchableFields: ['email', 'prenom', 'nom'],
+    description: 'Comptes des élèves et des professionnels. La connexion est gérée par Auth0 : aucun mot de passe ici.',
   },
   access: {
     create: personne,

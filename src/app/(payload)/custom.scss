@@ -1,0 +1,323 @@
+/*
+ * Habillage de l'administration Train Time. Sobre : les couleurs de Payload restent en place
+ * (thème clair et thème sombre), seuls le logo et les écrans ajoutés par le projet sont stylés ici.
+ * Les classes du projet commencent par « tt- ».
+ */
+
+:root {
+  --tt-degrade: linear-gradient(90deg, #0ed2e8 0%, #2388fa 22%, #7e25f7 45%, #d31bc3 65%, #e93295 82%, #f9584c 100%);
+}
+
+/* Logo : un fichier par thème. */
+.tt-logo {
+  display: inline-flex;
+
+  img {
+    display: block;
+    width: 188px;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .tt-logo__sombre {
+    display: none;
+  }
+}
+
+html[data-theme='dark'] .tt-logo {
+  .tt-logo__clair {
+    display: none;
+  }
+
+  .tt-logo__sombre {
+    display: block;
+  }
+}
+
+.tt-icone {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+/* Accueil : chiffres du moment. */
+.tt-bord {
+  margin-bottom: calc(var(--base) * 2);
+}
+
+.tt-bord__titre {
+  margin: 0 0 var(--base);
+  padding-bottom: calc(var(--base) / 2);
+  border-bottom: 3px solid transparent;
+  border-image: var(--tt-degrade) 1;
+}
+
+.tt-bord__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--base);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tt-carte {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) / 4);
+  padding: var(--base);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-m, 4px);
+  background: var(--theme-elevation-50);
+}
+
+.tt-carte--alerte {
+  border-color: var(--theme-warning-500);
+}
+
+.tt-carte__libelle {
+  font-size: 0.85em;
+  color: var(--theme-elevation-800);
+}
+
+.tt-carte__valeur {
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-carte__detail,
+.tt-bord__note,
+.tt-dossier__note,
+.tt-action__aide,
+.tt-export__aide,
+.tt-piece__date {
+  font-size: 0.85em;
+  color: var(--theme-elevation-650);
+}
+
+.tt-carte__lien {
+  margin-top: auto;
+  font-size: 0.85em;
+}
+
+.tt-bord__note {
+  margin: var(--base) 0 0;
+}
+
+/* Fiche d'un professionnel et fiche d'un litige. */
+.tt-dossier {
+  margin-bottom: calc(var(--base) * 1.5);
+  padding: var(--base);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-m, 4px);
+  background: var(--theme-elevation-50);
+}
+
+.tt-dossier__titre {
+  margin: 0;
+}
+
+.tt-dossier__statut {
+  margin: calc(var(--base) / 4) 0 0;
+}
+
+.tt-dossier__sous-titre {
+  margin: var(--base) 0 calc(var(--base) / 2);
+}
+
+.tt-dossier__note {
+  margin: calc(var(--base) / 2) 0 0;
+}
+
+.tt-alerte,
+.tt-dossier__manquants,
+.tt-action__erreur {
+  margin: var(--base) 0 0;
+  padding: calc(var(--base) / 2) var(--base);
+  border-left: 4px solid var(--theme-warning-500);
+  background: var(--theme-warning-100);
+  color: var(--theme-elevation-1000);
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    margin: calc(var(--base) / 4) 0 0;
+    padding-left: var(--base);
+  }
+}
+
+.tt-action__erreur {
+  margin-top: calc(var(--base) / 2);
+  border-left-color: var(--theme-error-500);
+  background: var(--theme-error-100);
+}
+
+.tt-dossier__rpps {
+  margin: var(--base) 0 0;
+}
+
+.tt-dossier__exigees,
+.tt-pieces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tt-etat {
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    background: var(--theme-elevation-400);
+  }
+
+  &--valide::before {
+    background: var(--theme-success-500);
+  }
+
+  &--a_verifier::before {
+    background: var(--theme-warning-500);
+  }
+
+  &--refuse::before,
+  &--absente::before {
+    background: var(--theme-error-500);
+  }
+}
+
+.tt-piece {
+  padding: calc(var(--base) / 2) 0;
+  border-top: 1px solid var(--theme-elevation-150);
+}
+
+.tt-piece__infos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--base) / 4) var(--base);
+}
+
+.tt-piece__type {
+  font-weight: 600;
+}
+
+.tt-piece__commentaire {
+  margin: calc(var(--base) / 4) 0 0;
+}
+
+.tt-piece__actions,
+.tt-dossier__decisions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--base);
+  margin-top: calc(var(--base) / 2);
+}
+
+.tt-action {
+  max-width: 100%;
+}
+
+.tt-action__aide {
+  margin: calc(var(--base) / 4) 0 0;
+}
+
+.tt-action__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) / 4);
+  width: min(100%, 32rem);
+  margin-top: calc(var(--base) / 2);
+}
+
+.tt-action__libelle {
+  font-weight: 600;
+}
+
+.tt-action__texte {
+  width: 100%;
+  padding: calc(var(--base) / 2);
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: var(--style-radius-s, 3px);
+  background: var(--theme-input-bg, var(--theme-elevation-0));
+  color: var(--theme-elevation-1000);
+  font: inherit;
+}
+
+.tt-action__case {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--base) / 2);
+}
+
+.tt-action__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--base) / 2);
+}
+
+.tt-rappel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: calc(var(--base) / 2) var(--base);
+  margin: 0;
+
+  dt {
+    font-size: 0.85em;
+    color: var(--theme-elevation-650);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.tt-journal {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: calc(var(--base) / 4) calc(var(--base) / 2);
+    border-bottom: 1px solid var(--theme-elevation-150);
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Liste d'attente : export. */
+.tt-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) / 2) var(--base);
+  margin-bottom: var(--base);
+}
+
+.tt-export__lien {
+  display: inline-block;
+  padding: calc(var(--base) / 3) var(--base);
+  border: 1px solid var(--theme-elevation-800);
+  border-radius: var(--style-radius-s, 3px);
+  color: var(--theme-elevation-800);
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--theme-elevation-100);
+  }
+}
+
+.tt-export__aide {
+  margin: 0;
+}

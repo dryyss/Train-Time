@@ -251,7 +251,7 @@ export const QUESTIONS: readonly Question[] = [
     groupe: 'coachs',
     question: "Je suis diététicien ou préparateur mental, est-ce que je peux m'inscrire ?",
     reponse:
-      "Pas encore. Un espace pour les spécialistes, comme les diététiciens, les psychologues ou les préparateurs mentaux, est prévu plus tard, après l'ouverture de Train Time. Ses conditions restent à valider sur le plan juridique. Au lancement, seuls les coachs sportifs pourront proposer des séances.",
+      "Un espace pour les spécialistes, comme les diététiciens, les psychologues ou les préparateurs mentaux, est en préparation. Ses conditions restent à valider sur le plan juridique : aucun profil de spécialiste ne sera mis en ligne avant cette validation. Tu peux t'inscrire sur la liste d'attente pour être prévenu.",
   },
 ]
 

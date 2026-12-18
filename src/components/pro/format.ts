@@ -100,7 +100,7 @@ export function phraseVersement(reservation: ReservationCoach, maintenant: Date,
     case 'a_confirmer':
       return `La ${mots.seance} a eu lieu. Ta part sera versée dès que le client la confirme, ou automatiquement après le délai de validation.`
     case 'terminee':
-      return `La ${mots.seance} est confirmée : ta part t'est versée. Le suivi du versement est dans tes revenus.`
+      return `La ${mots.seance} est confirmée : ta part t'est versée par le prestataire de paiement dès que les fonds sont disponibles.`
     case 'non_payee':
       return "Le client n'a jamais payé : le créneau a été libéré et rien ne t'est dû."
     case 'annulee_client':

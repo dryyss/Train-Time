@@ -42,6 +42,9 @@ export const Litiges: CollectionConfig = {
   admin: {
     group: 'Réservations',
     defaultColumns: ['createdAt', 'reservation', 'motif', 'statut', 'traiteLe'],
+    listSearchableFields: ['description'],
+    description:
+      'Litiges ouverts par un élève ou un professionnel. Le rappel de la réservation et les décisions sont en haut de chaque fiche.',
   },
   access: {
     create: personne,
@@ -53,6 +56,12 @@ export const Litiges: CollectionConfig = {
     beforeChange: [daterDecision],
   },
   fields: [
+    {
+      // Administration : rappel de la réservation, journal des paiements et décisions. Aucune donnée stockée.
+      name: 'traitementLitige',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/ResumeLitige' }, disableListColumn: true },
+    },
     {
       name: 'reservation',
       label: 'Réservation',

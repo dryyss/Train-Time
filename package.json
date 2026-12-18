@@ -22,7 +22,8 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/lib/seed.ts"
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/lib/seed.ts",
+    "seed:demo": "cross-env NODE_OPTIONS=--no-deprecation payload run src/lib/demo/lancer.ts"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "4.35.0",

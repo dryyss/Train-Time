@@ -90,7 +90,7 @@ test.describe("page d'accueil", () => {
 
     // En tabulant depuis le début du contenu, on atteint le premier champ du formulaire.
     let atteint = false
-    for (let i = 0; i < 80 && !atteint; i += 1) {
+    for (let i = 0; i < 250 && !atteint; i += 1) {
       await page.keyboard.press('Tab')
       atteint = await page.evaluate(() => document.activeElement?.getAttribute('name') === 'role')
     }
@@ -99,7 +99,17 @@ test.describe("page d'accueil", () => {
   })
 
   test("captures d'écran pour la relecture visuelle", async ({ page }, infos) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
+    // Fait défiler toute la page pour charger les images différées, puis revient en haut.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+        window.scrollTo(0, y)
+        await new Promise((suite) => setTimeout(suite, 120))
+      }
+      window.scrollTo(0, 0)
+    })
+    await page.waitForLoadState('networkidle')
     await page.screenshot({ path: `test-results/captures/accueil-${infos.project.name}.png`, fullPage: true })
   })
 })

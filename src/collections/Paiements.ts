@@ -23,7 +23,8 @@ export const Paiements: CollectionConfig = {
   admin: {
     group: 'Réservations',
     useAsTitle: 'reference',
-    defaultColumns: ['createdAt', 'type', 'montant', 'statut', 'prestataire', 'reservation'],
+    defaultColumns: ['createdAt', 'type', 'montant', 'statut', 'reference'],
+    listSearchableFields: ['reference', 'evenementId'],
     description: 'Journal en lecture seule. Les montants sont en centimes.',
   },
   access: {

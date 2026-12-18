@@ -3,14 +3,13 @@ import type { Payload } from 'payload'
 import type { Coach } from '@/payload-types'
 
 /**
- * POINT D'INTÉGRATION : information du professionnel après une décision de l'administration.
+ * Information du professionnel après une décision de l'administration (dossier validé, refusé, suspendu).
  *
- * `src/lib/notifications` n'existe pas encore. Quand il existera, appeler ici sa fonction d'envoi
- * (dossier validé, refusé avec le motif, suspendu avec le motif). Rappel des règles du projet :
- * aucun e-mail ne part sans décision du propriétaire, et un journal ne contient ni e-mail ni pièce.
+ * Par défaut, l'envoi passe par `informerDecisionDossier` de `@/lib/notifications`, chargé à la demande
+ * (ce module charge la configuration de Payload, qui charge ce fichier à travers les endpoints).
+ * Aucun adaptateur d'e-mail n'est configuré : rien ne part réellement tant que le propriétaire ne l'a pas décidé.
  *
- * En attendant, rien n'est envoyé : la décision est enregistrée sur le profil (champs `statut` et `motifRefus`),
- * à l'espace du professionnel de l'afficher.
+ * Une information qui échoue ne fait jamais échouer la décision : l'appelant (`verification.ts`) l'attrape.
  */
 export type DecisionDossier = 'verifie' | 'refuse' | 'suspendu'
 
@@ -23,14 +22,20 @@ export type InformationDecision = {
 
 export type EnvoiDecision = (information: InformationDecision) => Promise<void>
 
-let envoi: EnvoiDecision | null = null
+/** `undefined` : envoi par défaut (`@/lib/notifications`). `null` : rien n'est envoyé. Une fonction : elle remplace l'envoi. */
+let remplacement: EnvoiDecision | null | undefined
 
-/** Branche l'envoi réel (ou un témoin dans les tests). `null` : rien n'est envoyé. */
-export function brancherInformationDecision(fonction: EnvoiDecision | null): void {
-  envoi = fonction
+/** Remplace l'envoi (témoin dans les tests), le coupe (`null`) ou rétablit l'envoi par défaut (`undefined`). */
+export function brancherInformationDecision(fonction: EnvoiDecision | null | undefined): void {
+  remplacement = fonction
 }
 
 export async function prevenirDecisionDossier(information: InformationDecision): Promise<void> {
-  if (!envoi) return
-  await envoi(information)
+  if (remplacement === null) return
+  if (remplacement) {
+    await remplacement(information)
+    return
+  }
+  const { informerDecisionDossier } = await import('@/lib/notifications')
+  await informerDecisionDossier(information)
 }

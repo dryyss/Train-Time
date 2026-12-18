@@ -73,7 +73,7 @@ export default async function PageTableauDeBordPro() {
                 <Pastille surNoir>Prochaine {mots.seance}</Pastille>
                 <p className="mt-6 text-lg text-brume">
                   {relatif ? <span className="font-semibold text-blanc capitalize">{relatif}, </span> : null}
-                  <span className={relatif ? undefined : 'first-letter:uppercase'}>{formaterJour(prochaine.debut)}</span>
+                  <span className={relatif ? undefined : 'inline-block first-letter:uppercase'}>{formaterJour(prochaine.debut)}</span>
                 </p>
                 <p className="titre chiffres texte-degrade mt-2 text-[clamp(4rem,23vw,8.5rem)] leading-none">
                   <time dateTime={prochaine.debut}>{formaterHeure(prochaine.debut)}</time>

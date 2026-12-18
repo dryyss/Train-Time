@@ -65,6 +65,7 @@ export const Avis: CollectionConfig = {
   admin: {
     group: 'Réservations',
     defaultColumns: ['createdAt', 'coach', 'note', 'statut'],
+    listSearchableFields: ['commentaire'],
     description: 'Un avis ne se réécrit pas. Pour le retirer, passe-le à « Masqué » et indique le motif.',
   },
   access: {

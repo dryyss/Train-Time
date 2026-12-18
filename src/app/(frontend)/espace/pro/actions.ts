@@ -34,6 +34,7 @@ function texte(formulaire: FormData, nom: string): string {
 /** Le professionnel annule une de ses séances : le client est remboursé en totalité. */
 export async function annulerSeance(_precedent: EtatActionPro, formulaire: FormData): Promise<EtatActionPro> {
   const reservationId = texte(formulaire, 'reservationId')
+  let remboursementEnAttente = false
   try {
     const pro = await proPourAction()
     if (!pro) return erreur(SESSION)
@@ -45,12 +46,13 @@ export async function annulerSeance(_precedent: EtatActionPro, formulaire: FormD
 
     const resultat = await annulerSeanceEtRembourser(pro.utilisateur, lue.reservation.id)
     if (!resultat.ok) return erreur(resultat.message)
+    remboursementEnAttente = resultat.remboursement === 'en_attente'
   } catch {
     return erreur(INDISPONIBLE)
   }
 
   revalidatePath(CHEMIN_PRO, 'layout')
-  redirect(`${CHEMIN_PRO}/seances/${reservationId}?annulee=1`)
+  redirect(`${CHEMIN_PRO}/seances/${reservationId}?annulee=${remboursementEnAttente ? 'attente' : '1'}`)
 }
 
 /** Ouvre (ou reprend) le compte de paiement chez le prestataire, puis y envoie le professionnel. */

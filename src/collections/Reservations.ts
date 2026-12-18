@@ -54,8 +54,10 @@ export const Reservations: CollectionConfig = {
   labels: { singular: 'Réservation', plural: 'Réservations' },
   admin: {
     group: 'Réservations',
-    defaultColumns: ['debut', 'coach', 'eleve', 'statut', 'prix'],
-    description: 'Les dates sont enregistrées en UTC et affichées sur le site en heure de Paris.',
+    defaultColumns: ['debut', 'coach', 'eleve', 'prix', 'statut'],
+    listSearchableFields: ['referencePaiement'],
+    description:
+      'Les dates sont enregistrées en UTC et affichées sur le site en heure de Paris. Les montants sont en centimes.',
   },
   access: {
     create: personne,

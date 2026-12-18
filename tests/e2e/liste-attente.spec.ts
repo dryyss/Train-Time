@@ -4,10 +4,15 @@ import { attendreDelaiHumain, boutonEnvoi, emailUnique, formulaire, ipFictive, o
 
 const ACCORD = /J'accepte que Train Time utilise les informations de ce formulaire/
 
+/** Le premier envoi fait compiler l'action et démarrer Payload sur le serveur de développement. */
+const ATTENTE_SERVEUR = { timeout: 30_000 }
+
 test.describe("formulaire de liste d'attente", () => {
   test.beforeEach(async ({ page }) => {
     // Lue par l'action serveur (première valeur de x-forwarded-for).
     await page.setExtraHTTPHeaders({ 'x-forwarded-for': ipFictive() })
+    // Sans défilement doux ni animation, les clics visent un élément immobile.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
   })
 
   test("inscription réussie d'un élève", async ({ page }) => {
@@ -25,7 +30,7 @@ test.describe("formulaire de liste d'attente", () => {
     await boutonEnvoi(page).click()
 
     const confirmation = page.locator('#liste-attente').getByRole('status')
-    await expect(confirmation).toContainText("C'est noté")
+    await expect(confirmation).toContainText("C'est noté", ATTENTE_SERVEUR)
     await expect(confirmation).toContainText('On te prévient par e-mail dès que Train Time ouvre près de chez toi.')
     await expect(confirmation).toBeFocused()
     await expect(formulaire(page)).toHaveCount(0)
@@ -50,7 +55,7 @@ test.describe("formulaire de liste d'attente", () => {
     await attendreDelaiHumain(page)
     await boutonEnvoi(page).click()
 
-    await expect(page.locator('#liste-attente').getByRole('status')).toContainText("C'est noté")
+    await expect(page.locator('#liste-attente').getByRole('status')).toContainText("C'est noté", ATTENTE_SERVEUR)
   })
 
   test("erreurs affichées quand le prénom, l'e-mail et l'accord manquent", async ({ page }) => {
@@ -60,8 +65,8 @@ test.describe("formulaire de liste d'attente", () => {
     await attendreDelaiHumain(page)
     await boutonEnvoi(page).click()
 
-    await expect(form.locator('#prenom-erreur')).toHaveText('Indique ton prénom.')
-    await expect(form.locator('#email-erreur')).toHaveText('Indique ton adresse e-mail.')
+    await expect(form.locator('#prenom-erreur')).toHaveText('Indique ton prénom.', ATTENTE_SERVEUR)
+    await expect(form.locator('#email-erreur')).toHaveText('Indique ton adresse e-mail.', ATTENTE_SERVEUR)
     await expect(form.locator('#consentement-erreur')).toContainText('Coche la case pour confirmer ton accord.')
     await expect(form.locator('#prenom-erreur')).toHaveAttribute('role', 'alert')
 
@@ -82,7 +87,7 @@ test.describe("formulaire de liste d'attente", () => {
     await attendreDelaiHumain(page)
     await boutonEnvoi(page).click()
 
-    await expect(form.locator('#role-erreur')).toHaveText('Dis-nous si tu es élève ou coach.')
+    await expect(form.locator('#role-erreur')).toHaveText('Dis-nous si tu es élève ou coach.', ATTENTE_SERVEUR)
     await expect(form.locator('#role-eleve')).toBeFocused()
   })
 
@@ -99,7 +104,7 @@ test.describe("formulaire de liste d'attente", () => {
     await attendreDelaiHumain(page)
     await boutonEnvoi(page).click()
 
-    await expect(form.locator('#email-erreur')).toContainText('ne semble pas complète')
+    await expect(form.locator('#email-erreur')).toContainText('ne semble pas complète', ATTENTE_SERVEUR)
     await expect(form.getByLabel('Ton adresse e-mail')).toBeFocused()
     await expect(form.getByLabel('Je suis coach')).toBeChecked()
     await expect(form.getByLabel(/Je coache aussi des jeux vidéo/)).toBeChecked()
@@ -112,7 +117,7 @@ test.describe("formulaire de liste d'attente", () => {
     // Une fois l'adresse corrigée, l'inscription passe.
     await form.getByLabel('Ton adresse e-mail').fill(emailUnique('corrige'))
     await boutonEnvoi(page).click()
-    await expect(page.locator('#liste-attente').getByRole('status')).toContainText("C'est noté")
+    await expect(page.locator('#liste-attente').getByRole('status')).toContainText("C'est noté", ATTENTE_SERVEUR)
   })
 
   test('le piège à robots est caché et la mention sous le formulaire est complète', async ({ page }) => {
@@ -135,6 +140,7 @@ test.describe("formulaire de liste d'attente", () => {
   test('le formulaire fonctionne sans JavaScript', async ({ browser, baseURL }) => {
     const contexte = await browser.newContext({
       javaScriptEnabled: false,
+      reducedMotion: 'reduce',
       baseURL,
       extraHTTPHeaders: { 'x-forwarded-for': ipFictive() },
     })
@@ -146,14 +152,14 @@ test.describe("formulaire de liste d'attente", () => {
     await form.getByLabel('Je cherche un coach').check()
     await form.getByLabel('Ton prénom').fill('Nour')
     await boutonEnvoi(page).click()
-    await expect(form.locator('#email-erreur')).toHaveText('Indique ton adresse e-mail.')
+    await expect(form.locator('#email-erreur')).toHaveText('Indique ton adresse e-mail.', ATTENTE_SERVEUR)
     await expect(form.getByLabel('Ton prénom')).toHaveValue('Nour')
     await expect(form.getByLabel('Je cherche un coach')).toBeChecked()
 
     await form.getByLabel('Ton adresse e-mail').fill(emailUnique('sans-js'))
     await form.getByLabel(ACCORD).check()
     await boutonEnvoi(page).click()
-    await expect(page.locator('#liste-attente').getByRole('status')).toContainText("C'est noté")
+    await expect(page.locator('#liste-attente').getByRole('status')).toContainText("C'est noté", ATTENTE_SERVEUR)
     await contexte.close()
   })
 })

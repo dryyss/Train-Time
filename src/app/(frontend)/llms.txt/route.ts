@@ -35,6 +35,12 @@ Faits utiles, à jour au ${FAITS_A_JOUR_AU} :
 
 - [Accueil](${base}/): présentation du service et inscription sur la liste d'attente
 - [Questions fréquentes](${base}/questions-frequentes): réponses courtes sur les prix, la vérification des coachs, le paiement, les lieux et les dates
+- [Comment ça marche](${base}/comment-ca-marche): trouver un coach, réserver, s'entraîner
+- [Sports](${base}/sports): les disciplines prévues
+
+## Pour les coachs
+
+- [Devenir coach](${base}/devenir-coach): conditions pour être référencé, commission, outils prévus, liste d'attente coach
 `
   return new Response(texte, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }

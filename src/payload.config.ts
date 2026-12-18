@@ -18,6 +18,7 @@ import { Reservations } from './collections/Reservations'
 import { Sports } from './collections/Sports'
 import { Utilisateurs } from './collections/Utilisateurs'
 import { Reglages } from './globals/Reglages'
+import { endpointsAdministration } from './lib/admin/endpoints'
 import { secretPayload, urlBaseDeDonnees } from './lib/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -31,20 +32,33 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: ' · Train Time',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/logo/logo-icon.svg' }],
+    },
+    // Chemins relatifs à `src` (voir `importMap.baseDir`). Après un ajout : `pnpm generate:importmap`.
+    components: {
+      graphics: {
+        Logo: '/components/admin/Logo',
+        Icon: '/components/admin/Icone',
+      },
+      beforeDashboard: ['/components/admin/TableauDeBord'],
     },
   },
+  // Actions de l'administration (`/api/administration/...`) : chaque handler exige un administrateur connecté.
+  // Copie : Payload ajoute ses propres endpoints au tableau qu'il reçoit.
+  endpoints: [...endpointsAdministration],
+  // L'ordre des collections est celui du menu de l'administration (groupes : voir `admin.group`).
   collections: [
-    Admins,
-    Utilisateurs,
     Coachs,
     Justificatifs,
-    Sports,
     Reservations,
     Paiements,
     Avis,
     Litiges,
-    Media,
+    Utilisateurs,
     ListeAttente,
+    Sports,
+    Media,
+    Admins,
   ],
   globals: [Reglages],
   editor: lexicalEditor(),

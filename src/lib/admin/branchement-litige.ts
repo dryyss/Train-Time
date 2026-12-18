@@ -1,17 +1,13 @@
 import type { AppliquerDecisionLitige } from './litiges'
 
 /**
- * POINT D'INTÉGRATION : `appliquerDecisionLitige` de `@/lib/parcours`.
+ * Branchement sur `appliquerDecisionLitige` (`@/lib/parcours`), qui fait bouger l'argent :
+ * remboursement de l'élève, versement au professionnel, statuts du litige et de la réservation.
  *
- * Le module `@/lib/parcours` n'existait pas quand l'administration a été écrite. Dès qu'il existe,
- * remplacer le corps de cette fonction par :
- *
- *   const { appliquerDecisionLitige } = await import('@/lib/parcours')
- *   return appliquerDecisionLitige
- *
- * (import à la demande : `@/lib/parcours` charge la configuration de Payload, qui charge ce fichier).
- * Tant que `null` est renvoyé, l'endpoint répond 501 et ne modifie rien.
+ * Import à la demande : ce module charge la configuration de Payload, qui charge les endpoints de
+ * l'administration. Un import en tête de fichier ferait une boucle.
  */
 export async function chargerApplicationLitige(): Promise<AppliquerDecisionLitige | null> {
-  return null
+  const { appliquerDecisionLitige } = await import('@/lib/parcours/litiges')
+  return (demande) => appliquerDecisionLitige(demande)
 }

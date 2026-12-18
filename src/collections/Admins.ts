@@ -11,6 +11,8 @@ export const Admins: CollectionConfig = {
   admin: {
     useAsTitle: 'email',
     group: 'Administration',
+    defaultColumns: ['email', 'nom', 'updatedAt'],
+    description: 'Comptes nominatifs de l’administration. Un compte par personne.',
   },
   auth: true,
   fields: [

@@ -24,9 +24,11 @@ export const Sports: CollectionConfig = {
   slug: 'sports',
   labels: { singular: 'Sport', plural: 'Sports' },
   admin: {
-    group: 'Catalogue',
+    group: 'Contenu',
     useAsTitle: 'nom',
     defaultColumns: ['nom', 'categorie', 'univers', 'actif'],
+    listSearchableFields: ['nom', 'slug'],
+    description: 'Catalogue des disciplines proposées sur le site. Seules les disciplines actives sont publiques.',
   },
   access: {
     create: adminSeulement,

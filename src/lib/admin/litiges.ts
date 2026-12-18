@@ -27,6 +27,15 @@ const echec = (code: EchecAdmin['code'], message: string): EchecAdmin => ({ ok: 
 
 const LITIGE_INTROUVABLE = 'Ce litige est introuvable.'
 
+/** Codes de refus de `@/lib/parcours` traduits en codes de l'administration (donc en statuts HTTP). */
+const CODES_PARCOURS: Record<string, EchecAdmin['code']> = {
+  introuvable: 'introuvable',
+  statut: 'statut',
+  indisponible: 'indisponible',
+  paiement_indisponible: 'indisponible',
+  remboursement_impossible: 'indisponible',
+}
+
 async function lireLitige(payload: Payload, litigeId: string): Promise<Litige | null> {
   if (!litigeId || typeof litigeId !== 'string') return null
   try {
@@ -42,8 +51,8 @@ const estOuvert = (litige: Pick<Litige, 'statut'>): boolean => litige.statut ===
  * Décision d'un administrateur sur un litige encore ouvert. Le commentaire est obligatoire :
  * il est communiqué aux deux personnes.
  *
- * `options.appliquer` remplace la fonction de `@/lib/parcours` (tests). Si aucune fonction n'est branchée,
- * rien n'est modifié et la réponse porte le code `non_branche`.
+ * `options.appliquer` remplace la fonction de `@/lib/parcours` (tests). Avec `null`, rien n'est modifié
+ * et la réponse porte le code `non_branche`.
  */
 export async function deciderLitige(
   { litigeId, decision, commentaire, adminId }: DemandeDecisionLitige & { adminId: string },
@@ -90,7 +99,11 @@ export async function deciderLitige(
   }
   if (resultat && typeof resultat === 'object' && 'ok' in resultat && resultat.ok === false) {
     const message = 'message' in resultat && typeof resultat.message === 'string' ? resultat.message : null
-    return echec('invalide', message ?? 'La décision a été refusée. Vérifie l’état de la réservation.')
+    const code = 'code' in resultat && typeof resultat.code === 'string' ? resultat.code : ''
+    return echec(
+      CODES_PARCOURS[code] ?? 'invalide',
+      message ?? 'La décision a été refusée. Vérifie l’état de la réservation.',
+    )
   }
 
   return { ok: true, litige: (await lireLitige(payload, litige.id)) ?? litige }

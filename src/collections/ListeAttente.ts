@@ -13,7 +13,11 @@ export const ListeAttente: CollectionConfig = {
   admin: {
     group: "Liste d'attente",
     useAsTitle: 'email',
-    defaultColumns: ['email', 'role', 'prenom', 'ville', 'sport', 'consentementLe'],
+    defaultColumns: ['role', 'prenom', 'email', 'ville', 'sport', 'consentementLe'],
+    listSearchableFields: ['email', 'prenom', 'ville', 'sport'],
+    description: 'Inscriptions avec la trace de l’accord. La liste ne sert qu’à prévenir de l’ouverture du service.',
+    // Export CSV réservé aux administrateurs (endpoint `/api/administration/liste-attente/export`).
+    components: { beforeListTable: ['/components/admin/ExportListeAttente'] },
   },
   access: {
     create: personne,

@@ -187,9 +187,13 @@ export const Coachs: CollectionConfig = {
   slug: 'coachs',
   labels: { singular: 'Coach', plural: 'Coachs' },
   admin: {
-    group: 'Comptes',
+    group: 'Professionnels',
     useAsTitle: 'nomAffiche',
-    defaultColumns: ['nomAffiche', 'statut', 'ville', 'tarifSeance', 'updatedAt'],
+    // `updatedAt` tient lieu de date de dépôt : l'envoi en vérification est la dernière modification du dossier.
+    defaultColumns: ['nomAffiche', 'metier', 'ville', 'statut', 'updatedAt'],
+    listSearchableFields: ['nomAffiche', 'ville', 'slug', 'numeroRpps'],
+    description:
+      'Coachs sportifs et spécialistes. Un professionnel n’est visible sur le site qu’au statut « Vérifié ». Les pièces et les décisions sont en haut de chaque fiche.',
   },
   access: {
     create: adminSeulement,
@@ -201,6 +205,12 @@ export const Coachs: CollectionConfig = {
     beforeChange: [garderStatut],
   },
   fields: [
+    {
+      // Administration : pièces du dossier et décisions (valider, refuser, suspendre). Aucune donnée stockée.
+      name: 'dossierVerification',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/DossierCoach' }, disableListColumn: true },
+    },
     {
       name: 'utilisateur',
       label: 'Compte',

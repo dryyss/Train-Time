@@ -1,109 +1,91 @@
-import { lireMonProfilCoach } from '@/lib/coachs'
 import { urlDuSite } from '@/lib/env'
-import { prestatairePaiement } from '@/lib/paiement'
-import { obtenirPayload } from '@/lib/payload'
-import { annulerReservation, reservationsDuCoach, type UtilisateurRef } from '@/lib/reservations'
+import { etatComptePaiement, ouvrirComptePaiement } from '@/lib/parcours/compte'
+import { codeInvitation } from '@/lib/parcours/invitation'
+import { revenusDuCoach, type EtatRevenu, type MouvementRevenu } from '@/lib/parcours/revenus'
+import { annulerEtRembourser } from '@/lib/parcours/seance'
+import { reservationsDuCoach } from '@/lib/reservations'
 import type { Coach, Utilisateur } from '@/payload-types'
 
-import { CHEMIN_PRO } from './acces'
+/**
+ * Seul endroit de l'espace professionnel qui parle au parcours de paiement (`@/lib/parcours`).
+ * Les écrans n'importent que ce fichier : si une signature du backend change, c'est ici que ça se règle.
+ * Aucune règle d'argent n'est écrite ici : annulation, remboursement, compte et revenus viennent du backend.
+ */
 
-const INDISPONIBLE = "L'opération n'a pas abouti pour le moment. Réessaie dans quelques minutes."
+export type Echec = { ok: false; message: string }
 
-type Echec = { ok: false; message: string }
-
-function echec(message: string): Echec {
-  return { ok: false, message }
-}
-
-/** Totaux du tableau de bord, en centimes : séances payées pas encore faites, et séances terminées. */
-export async function lireRevenus(
-  utilisateur: UtilisateurRef,
-): Promise<{ ok: true; totaux: { aVenir: number; verses: number } } | Echec> {
-  const lues = await reservationsDuCoach(utilisateur)
-  if (!lues.ok) return echec(lues.message)
-  const totaux = { aVenir: 0, verses: 0 }
-  for (const reservation of lues.reservations) {
-    if (reservation.statut === 'confirmee') totaux.aVenir += reservation.montantCoach
-    if (reservation.statut === 'terminee') totaux.verses += reservation.montantCoach
-  }
-  return { ok: true, totaux }
-}
-
-/** Où en est le compte de paiement du professionnel. */
-export async function lireCompteDePaiement(
-  utilisateur: Utilisateur,
-): Promise<{ ok: true; etat: 'absent' | 'incomplet' | 'actif' } | Echec> {
-  const coach = await lireMonProfilCoach(utilisateur)
-  if (!coach) return echec("Tu n'as pas encore de profil professionnel.")
-  if (!coach.stripeCompteId) return { ok: true, etat: 'absent' }
-  try {
-    const etat = await prestatairePaiement().etatCompte(coach.stripeCompteId)
-    return { ok: true, etat: etat.paiementsActifs && etat.versementsActifs ? 'actif' : 'incomplet' }
-  } catch {
-    return echec(INDISPONIBLE)
-  }
-}
-
-/** Adresse à envoyer aux clients. `null` si le profil n'a pas encore d'adresse. */
-export function lienPersonnel(coach: Pick<Coach, 'slug'>): string | null {
-  const slug = coach.slug?.trim()
-  if (!slug) return null
-  return `${urlDuSite()}/coachs/${slug}`
-}
+// ---------------------------------------------------------------------------------------------
+// Annulation par le professionnel
+// ---------------------------------------------------------------------------------------------
 
 /**
- * Annule la séance puis rend à l'élève le montant calculé par la réservation.
- * Si l'annulation passe et que le remboursement échoue, le message le dit : la séance reste annulée.
+ * Le professionnel annule une de ses séances : le client est remboursé en totalité.
+ * `remboursement` vaut `en_attente` si le prestataire n'a pas pu rendre l'argent tout de suite
+ * (le backend le rejoue) : la séance est quand même annulée.
  */
 export async function annulerSeanceEtRembourser(
-  utilisateur: UtilisateurRef,
+  utilisateur: Utilisateur,
   reservationId: string,
-): Promise<{ ok: true } | Echec> {
-  const annulation = await annulerReservation(utilisateur, reservationId)
-  if (!annulation.ok) return echec(annulation.message)
-  if (annulation.montantARembourser <= 0) return { ok: true }
-
-  const reference = annulation.reservation.referencePaiement
-  if (!reference) {
-    return echec("La séance est annulée, mais aucun paiement n'est rattaché : le remboursement n'a pas pu partir.")
-  }
-  try {
-    await prestatairePaiement().rembourser({
-      referencePaiement: reference,
-      montant: annulation.montantARembourser,
-      reservationId: annulation.reservation.id,
-    })
-  } catch {
-    return echec("La séance est annulée, mais le remboursement n'a pas abouti. Réessaie dans quelques minutes.")
-  }
-  return { ok: true }
+): Promise<{ ok: true; montantRembourse: number; remboursement: 'aucun' | 'fait' | 'en_attente' } | Echec> {
+  const resultat = await annulerEtRembourser(utilisateur, reservationId)
+  if (!resultat.ok) return { ok: false, message: resultat.message }
+  return { ok: true, montantRembourse: resultat.montantRembourse, remboursement: resultat.remboursement }
 }
 
-/** Crée le compte de paiement s'il manque, puis renvoie le lien du formulaire du prestataire. */
-export async function ouvrirCompteDePaiement(utilisateur: Utilisateur): Promise<{ ok: true; url: string } | Echec> {
-  const coach = await lireMonProfilCoach(utilisateur)
-  if (!coach) return echec("Tu n'as pas encore de profil professionnel.")
+// ---------------------------------------------------------------------------------------------
+// Compte de paiement
+// ---------------------------------------------------------------------------------------------
+
+/** Où en est le compte de paiement du professionnel chez le prestataire. */
+export async function lireCompteDePaiement(utilisateur: Utilisateur) {
+  return etatComptePaiement(utilisateur)
+}
+
+/** Crée le compte de paiement s'il manque, puis renvoie l'adresse du formulaire du prestataire. */
+export async function ouvrirCompteDePaiement(utilisateur: Utilisateur) {
+  return ouvrirComptePaiement(utilisateur)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Revenus
+// ---------------------------------------------------------------------------------------------
+
+export type { EtatRevenu }
+
+/** Une ligne de revenus, avec le prénom du client et le sport pour la reconnaître à l'écran. */
+export type LigneRevenu = MouvementRevenu & { client: string | null; sport: string | null }
+
+/**
+ * Totaux et mouvements du backend (`revenusDuCoach`). Le prénom du client et le sport sont ajoutés
+ * à partir des réservations du professionnel : aucun montant n'est recalculé ici.
+ */
+export async function lireRevenus(utilisateur: Utilisateur) {
+  const [revenus, lues] = await Promise.all([revenusDuCoach(utilisateur), reservationsDuCoach(utilisateur)])
+  if (!revenus.ok) return revenus
+
+  const reservations = new Map((lues.ok ? lues.reservations : []).map((reservation) => [reservation.id, reservation]))
+  const mouvements: LigneRevenu[] = revenus.mouvements.map((mouvement) => {
+    const reservation = reservations.get(mouvement.reservationId)
+    return { ...mouvement, client: reservation?.eleve.prenom ?? null, sport: reservation?.sport?.nom ?? null }
+  })
+  return { ok: true as const, totaux: revenus.totaux, mouvements }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Lien de réservation personnel
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Adresse à envoyer aux clients : `/reserver/[slug]?code=...`. Le code est le jeton d'invitation du
+ * professionnel : le serveur le reconnaît à la réservation, rien n'est lu dans un formulaire.
+ * `null` si la fiche n'a pas encore d'adresse ou si le code ne peut pas être calculé.
+ */
+export function lienPersonnel(coach: Pick<Coach, 'id' | 'slug'>): string | null {
+  const slug = coach.slug?.trim()
+  if (!slug) return null
   try {
-    const prestataire = prestatairePaiement()
-    let compteId = coach.stripeCompteId
-    if (!compteId) {
-      const ouvert = await prestataire.ouvrirCompteCoach({ coachId: coach.id, email: utilisateur.email })
-      compteId = ouvert.compteId
-      const payload = await obtenirPayload()
-      await payload.update({
-        collection: 'coachs',
-        id: coach.id,
-        data: { stripeCompteId: compteId },
-      })
-    }
-    const retour = `${urlDuSite()}${CHEMIN_PRO}`
-    const lien = await prestataire.lienInscriptionCompte({
-      compteId,
-      urlRetour: retour,
-      urlReprise: retour,
-    })
-    return { ok: true, url: lien.url }
+    return `${urlDuSite()}/reserver/${slug}?code=${encodeURIComponent(codeInvitation(coach.id))}`
   } catch {
-    return echec(INDISPONIBLE)
+    return null
   }
 }

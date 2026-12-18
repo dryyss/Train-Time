@@ -67,17 +67,17 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    admins: Admin;
-    utilisateurs: Utilisateur;
     coachs: Coach;
     justificatifs: Justificatif;
-    sports: Sport;
     reservations: Reservation;
     paiements: Paiement;
     avis: Avis;
     litiges: Litige;
-    media: Media;
+    utilisateurs: Utilisateur;
     'liste-attente': ListeAttente;
+    sports: Sport;
+    media: Media;
+    admins: Admin;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -85,17 +85,17 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    admins: AdminsSelect<false> | AdminsSelect<true>;
-    utilisateurs: UtilisateursSelect<false> | UtilisateursSelect<true>;
     coachs: CoachsSelect<false> | CoachsSelect<true>;
     justificatifs: JustificatifsSelect<false> | JustificatifsSelect<true>;
-    sports: SportsSelect<false> | SportsSelect<true>;
     reservations: ReservationsSelect<false> | ReservationsSelect<true>;
     paiements: PaiementsSelect<false> | PaiementsSelect<true>;
     avis: AvisSelect<false> | AvisSelect<true>;
     litiges: LitigesSelect<false> | LitigesSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
+    utilisateurs: UtilisateursSelect<false> | UtilisateursSelect<true>;
     'liste-attente': ListeAttenteSelect<false> | ListeAttenteSelect<true>;
+    sports: SportsSelect<false> | SportsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    admins: AdminsSelect<false> | AdminsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -140,58 +140,8 @@ export interface AdminAuthOperations {
   };
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "admins".
- */
-export interface Admin {
-  id: string;
-  nom?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'admins';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "utilisateurs".
- */
-export interface Utilisateur {
-  id: string;
-  /**
-   * Identifiant stable fourni par Auth0 (sub).
-   */
-  auth0Id: string;
-  email: string;
-  prenom?: string | null;
-  nom?: string | null;
-  telephone?: string | null;
-  roles: ('eleve' | 'coach')[];
-  majeurConfirmeLe?: string | null;
-  conditionsAccepteesLe?: string | null;
-  conditionsVersion?: string | null;
-  /**
-   * Un compte suspendu ne peut plus utiliser son espace.
-   */
-  suspendu?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
+ * Coachs sportifs et spécialistes. Un professionnel n’est visible sur le site qu’au statut « Vérifié ». Les pièces et les décisions sont en haut de chaque fiche.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "coachs".
  */
@@ -272,6 +222,64 @@ export interface Coach {
   createdAt: string;
 }
 /**
+ * Comptes des élèves et des professionnels. La connexion est gérée par Auth0 : aucun mot de passe ici.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "utilisateurs".
+ */
+export interface Utilisateur {
+  id: string;
+  /**
+   * Identifiant stable fourni par Auth0 (sub).
+   */
+  auth0Id: string;
+  email: string;
+  prenom?: string | null;
+  nom?: string | null;
+  telephone?: string | null;
+  roles: ('eleve' | 'coach')[];
+  majeurConfirmeLe?: string | null;
+  conditionsAccepteesLe?: string | null;
+  conditionsVersion?: string | null;
+  /**
+   * Un compte suspendu ne peut plus utiliser son espace.
+   */
+  suspendu?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Comptes nominatifs de l’administration. Un compte par personne.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admins".
+ */
+export interface Admin {
+  id: string;
+  nom?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'admins';
+}
+/**
+ * Images publiques : photos de profil et illustrations.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -309,6 +317,8 @@ export interface Media {
   };
 }
 /**
+ * Catalogue des disciplines proposées sur le site. Seules les disciplines actives sont publiques.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sports".
  */
@@ -324,6 +334,8 @@ export interface Sport {
   createdAt: string;
 }
 /**
+ * Pièces privées des professionnels. Seul un administrateur connecté peut ouvrir un fichier. Le contrôle se fait aussi depuis la fiche du professionnel.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "justificatifs".
  */
@@ -346,7 +358,7 @@ export interface Justificatif {
   focalY?: number | null;
 }
 /**
- * Les dates sont enregistrées en UTC et affichées sur le site en heure de Paris.
+ * Les dates sont enregistrées en UTC et affichées sur le site en heure de Paris. Les montants sont en centimes.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reservations".
@@ -456,6 +468,8 @@ export interface Avis {
   createdAt: string;
 }
 /**
+ * Litiges ouverts par un élève ou un professionnel. Le rappel de la réservation et les décisions sont en haut de chaque fiche.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "litiges".
  */
@@ -476,6 +490,8 @@ export interface Litige {
   createdAt: string;
 }
 /**
+ * Inscriptions avec la trace de l’accord. La liste ne sert qu’à prévenir de l’ouverture du service.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "liste-attente".
  */
@@ -519,24 +535,12 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
-        relationTo: 'admins';
-        value: string | Admin;
-      } | null)
-    | ({
-        relationTo: 'utilisateurs';
-        value: string | Utilisateur;
-      } | null)
-    | ({
         relationTo: 'coachs';
         value: string | Coach;
       } | null)
     | ({
         relationTo: 'justificatifs';
         value: string | Justificatif;
-      } | null)
-    | ({
-        relationTo: 'sports';
-        value: string | Sport;
       } | null)
     | ({
         relationTo: 'reservations';
@@ -555,12 +559,24 @@ export interface PayloadLockedDocument {
         value: string | Litige;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
+        relationTo: 'utilisateurs';
+        value: string | Utilisateur;
       } | null)
     | ({
         relationTo: 'liste-attente';
         value: string | ListeAttente;
+      } | null)
+    | ({
+        relationTo: 'sports';
+        value: string | Sport;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'admins';
+        value: string | Admin;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -603,48 +619,6 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "admins_select".
- */
-export interface AdminsSelect<T extends boolean = true> {
-  nom?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "utilisateurs_select".
- */
-export interface UtilisateursSelect<T extends boolean = true> {
-  auth0Id?: T;
-  email?: T;
-  prenom?: T;
-  nom?: T;
-  telephone?: T;
-  roles?: T;
-  majeurConfirmeLe?: T;
-  conditionsAccepteesLe?: T;
-  conditionsVersion?: T;
-  suspendu?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -715,20 +689,6 @@ export interface JustificatifsSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sports_select".
- */
-export interface SportsSelect<T extends boolean = true> {
-  nom?: T;
-  slug?: T;
-  categorie?: T;
-  synonymes?: T;
-  univers?: T;
-  actif?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -819,6 +779,56 @@ export interface LitigesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "utilisateurs_select".
+ */
+export interface UtilisateursSelect<T extends boolean = true> {
+  auth0Id?: T;
+  email?: T;
+  prenom?: T;
+  nom?: T;
+  telephone?: T;
+  roles?: T;
+  majeurConfirmeLe?: T;
+  conditionsAccepteesLe?: T;
+  conditionsVersion?: T;
+  suspendu?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "liste-attente_select".
+ */
+export interface ListeAttenteSelect<T extends boolean = true> {
+  role?: T;
+  prenom?: T;
+  email?: T;
+  ville?: T;
+  sport?: T;
+  coachGaming?: T;
+  consentement?: T;
+  consentementVersion?: T;
+  consentementLe?: T;
+  empreinteIp?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sports_select".
+ */
+export interface SportsSelect<T extends boolean = true> {
+  nom?: T;
+  slug?: T;
+  categorie?: T;
+  synonymes?: T;
+  univers?: T;
+  actif?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -861,21 +871,27 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "liste-attente_select".
+ * via the `definition` "admins_select".
  */
-export interface ListeAttenteSelect<T extends boolean = true> {
-  role?: T;
-  prenom?: T;
-  email?: T;
-  ville?: T;
-  sport?: T;
-  coachGaming?: T;
-  consentement?: T;
-  consentementVersion?: T;
-  consentementLe?: T;
-  empreinteIp?: T;
+export interface AdminsSelect<T extends boolean = true> {
+  nom?: T;
   updatedAt?: T;
   createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

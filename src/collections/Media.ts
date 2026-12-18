@@ -4,7 +4,7 @@ import type { CollectionConfig } from 'payload'
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Image', plural: 'Images' },
-  admin: { group: 'Contenu' },
+  admin: { group: 'Contenu', description: 'Images publiques : photos de profil et illustrations.' },
   access: {
     read: () => true,
   },
