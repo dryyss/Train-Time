@@ -1,0 +1,5 @@
+# Seuls ces paquets ont le droit de lancer un script à l'installation.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
