@@ -105,16 +105,20 @@ Sans clés Auth0, une connexion de démonstration propose des identités d'essai
 
 ## 6. Paiement
 
-Modèle retenu : encaissement sur le compte de la plateforme, puis virement séparé vers le compte connecté du coach (voir ADR 0003).
+Modèle retenu : paiement indirect (« destination charge ») avec virements manuels vers la banque du coach. C'est le flux que Stripe décrit pour les places de marché. Le détail et l'alternative sont dans l'ADR 0003.
 
 1. Le coach ouvre son compte connecté Stripe (vérification d'identité faite par Stripe).
 2. L'élève réserve : la réservation est créée en `en_attente_paiement`, le taux de commission est figé.
-3. L'élève paie sur la page de paiement hébergée par Stripe. Le webhook confirme : la réservation passe à `confirmee`.
-4. Après la séance, l'élève confirme ou la validation est automatique après le délai des réglages (48 h). La réservation passe à `terminee` et le virement vers le coach part, commission déduite.
-5. Annulation : remboursement selon la politique du coach (réglages). Si le coach annule, l'élève est remboursé en totalité.
+3. L'élève paie sur la page de paiement hébergée par Stripe. L'argent va sur le solde Stripe du coach, la commission sur celui de la plateforme. Le webhook confirme : la réservation passe à `confirmee`.
+4. Après la séance, l'élève confirme ou la validation est automatique après le délai des réglages (48 h). La réservation passe à `terminee` et le versement vers la banque du coach est libéré.
+5. Annulation : remboursement selon la politique du coach (réglages), avec reprise du transfert et de la commission. Si le coach annule, l'élève est remboursé en totalité.
 6. Un avis n'est possible que sur une réservation `terminee`.
 
+Le code ne parle jamais de « transfert » ou de « virement » : l'interface `PrestatairePaiement` (`src/lib/paiement/`) expose des opérations métier (ouvrir le compte du coach, créer le paiement, libérer le versement, rembourser, lire un événement). Le choix du flux Stripe reste donc réversible.
+
 Tous les mouvements sont écrits dans `paiements`. Les webhooks sont idempotents : un même événement n'est traité qu'une fois.
+
+À savoir : Stripe précise que ce montage n'est pas un séquestre, et la plateforme reste débitée des contestations bancaires. Le montage est à valider par l'avocat et par Stripe (voir `docs/juridique/risques.md`, risque 3).
 
 ## 7. Recherche par distance
 

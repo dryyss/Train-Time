@@ -27,6 +27,14 @@ Chaque ligne est à valider par Andrys. Quand un choix se présentait, l'option 
 | D20 | Les envois vers GitHub passent par SSH (`git remote set-url --push`). L'adresse de lecture reste celle donnée par le propriétaire. | Les identifiants HTTPS enregistrés sur la machine sont ceux du compte `bys-dev`, refusé par le dépôt (erreur 403). La clé SSH de la machine est celle du compte `dryyss`, propriétaire du dépôt. Aucun mot de passe saisi, aucun identifiant lu. | `git remote set-url --push origin https://github.com/dryyss/Train-Time.git` |
 | D21 | Les modifications faites cette nuit par une autre session sur `docs/00-presentation.md`, `docs/05-design.md` et le dossier `logo/` ne sont ni annulées ni validées par moi. Seuls les SVG à jour sont recopiés dans `public/logo/`. | Ce travail n'est pas le mien. | Valider ces deux fichiers à la main |
 
+## Vercel (demandé par Andrys le 18 décembre au matin)
+
+| N° | Décision | Raison | Pour revenir en arrière |
+| --- | --- | --- | --- |
+| D22 | Projet Vercel `train-time` créé dans l'équipe « andrys' projects », relié au dépôt `dryyss/Train-Time`, région Paris (`cdg1`). Création faite par la ligne de commande Vercel de la machine (compte `dryyss`), le connecteur n'ayant pas le droit de créer un projet. | Demande « init sur Vercel ». | Supprimer le projet dans Vercel |
+| D23 | **Aucun déploiement de production ne part** : l'étape « Ignored Build Step » saute les compilations de production, et saute aussi les aperçus tant que `DATABASE_URL` n'est pas renseignée dans Vercel. Les aperçus sont protégés par la connexion Vercel. | Règle du projet : rien en production sans l'accord du propriétaire. La société n'est pas créée (blocage B04). | Vider le champ « Ignored Build Step » dans les réglages Git du projet |
+| D24 | `PAYLOAD_SECRET` a été généré et enregistré dans Vercel (production et aperçu, type sensible). Il n'est écrit dans aucun fichier. | Obligatoire pour démarrer. | Le régénérer dans Vercel |
+
 ## Technique
 
 | N° | Décision | Raison |
@@ -41,6 +49,7 @@ Chaque ligne est à valider par Andrys. Quand un choix se présentait, l'option 
 | D16 | Les noms du domaine métier sont en français dans le code (`coachs`, `reservations`, `reglages`). | Même vocabulaire que les documents du projet et que l'administration. |
 | D17 | La télémétrie de Payload est coupée, celle de Next.js aussi dans l'intégration continue. | Aucune donnée envoyée sans décision du propriétaire. |
 | D18 | Les agents sont décrits dans `.claude/agents/`. Cette nuit, ils ont été lancés comme agents généralistes à qui l'on fait lire leur fiche de rôle. | Les types d'agents personnalisés ne sont chargés qu'au démarrage d'une session. |
+| D25 | Flux Stripe : paiement indirect (« destination charge ») et virements manuels, au lieu des paiements et transferts distincts d'abord prévus. Comptes connectés créés avec les propriétés du contrôleur, pas avec les types hérités Express ou Standard. | Recommandation de l'architecte après lecture de la documentation Stripe du 18 décembre 2026 : l'argent de l'élève n'attend pas sur le solde de la plateforme (risque juridique 3). À valider par l'avocat et par Stripe. |
 | D19 | Les parcours Playwright tournent sur le serveur de développement (port 3100), avec une base et un dossier de compilation à part. | La connexion de démonstration n'existe pas en mode production : c'est voulu. |
 
 ## Produit (propositions à confirmer)

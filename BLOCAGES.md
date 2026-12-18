@@ -26,3 +26,5 @@ Aucun blocage n'a arrêté le travail : chaque service manquant a un remplaçant
 | B05 | Nom de domaine non choisi | Le site utilise `NEXT_PUBLIC_SITE_URL`. | Choisir le domaine |
 | B06 | Pages de Superprof illisibles par les agents (erreur 403), page de tarifs de TrainMe introuvable | Les chiffres Superprof sont repris du dossier et marqués « non relus ». | Relecture manuelle |
 | B07 | Aucune statistique publique n'isole le coaching individuel | La taille du marché reste une estimation. | Sondage des coachs, puis mesure sur la bêta |
+| B08 | Double authentification des coachs (exigée par le cahier des charges) | Absente de l'offre gratuite d'Auth0 d'après l'ADR 0001 (prix relevés par l'agent, à relire). | Trancher : offre payante, exigence reportée, ou authentification Payload |
+| B09 | Base Neon pour Vercel | Sans `DATABASE_URL` dans Vercel, aucun aperçu n'est compilé. Neon recommande une connexion directe pour les migrations et une connexion mutualisée pour l'application. | Créer la base Neon (région européenne), renseigner `DATABASE_URL` dans Vercel, lancer `pnpm migrate` |
