@@ -3,6 +3,8 @@ import { defineConfig, devices } from '@playwright/test'
 /**
  * Parcours de bout en bout. Le serveur de test tourne sur le port 3100, avec sa propre base
  * (traintime_e2e) et son propre dossier de compilation, pour ne pas gêner `pnpm dev`.
+ * Les données de démonstration y sont chargées avant le démarrage : les parcours client et professionnel
+ * en dépendent. Le chargement ne recrée ni ne modifie ce qui existe déjà.
  */
 const PORT = 3100
 const baseURL = `http://localhost:${PORT}`
@@ -26,10 +28,10 @@ export default defineConfig({
     { name: 'telephone', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: `pnpm exec next dev --port ${PORT}`,
+    command: `pnpm seed:demo && pnpm exec next dev --port ${PORT}`,
     url: baseURL,
     reuseExistingServer: false,
-    timeout: 180_000,
+    timeout: 300_000,
     env: {
       NODE_OPTIONS: '--no-deprecation',
       DATABASE_URL: baseE2E,

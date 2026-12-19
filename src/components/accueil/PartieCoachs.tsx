@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
-import { Bouton, Conteneur, TitreSection } from '@/components/ui'
+import { Bouton, TitreSection } from '@/components/ui'
+import { Fleche } from '@/components/ui/Fleche'
 
 const POINTS = [
   {
@@ -24,44 +25,36 @@ const POINTS = [
 
 export function PartieCoachs() {
   return (
-    <section id="coachs" aria-labelledby="titre-coachs" className="scroll-mt-6 bg-noir py-14 text-blanc sm:py-20">
-      <Conteneur>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
-            <div>
-              <div className="relative mb-8 aspect-[4/3] overflow-hidden rounded-carte">
-                <Image
-                  src="/photos/lieu-salle.jpg"
-                  alt="Un coach accompagne un élève dans un studio."
-                  fill
-                  sizes="(min-width: 1024px) 36vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <TitreSection
-                id="titre-coachs"
-                surNoir
-                surtitre="Bêta prévue en juin 2027"
-                titre="Tu es coach ?"
-                intro="Train Time t'amènera des élèves et te servira d'outil pour tes propres clients."
-              />
-              <p className="mt-5 text-brume">
-                Pour être visible, tu devras fournir ton diplôme, ta carte professionnelle et ton attestation
-                d&apos;assurance. Ton profil ne sera publié qu&apos;une fois ces pièces contrôlées.
-              </p>
-              <Bouton href="#liste-attente" variante="blanc" className="mt-8">
-                Rejoindre la liste d&apos;attente coach
-              </Bouton>
-            </div>
-            <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-              {POINTS.map((point) => (
-                <li key={point.titre} className="border-t border-gris pt-5">
-                  <h3 className="titre text-xl">{point.titre}</h3>
-                  <p className="mt-3 text-brume">{point.texte}</p>
-                </li>
-              ))}
-            </ul>
+    <section id="coachs" aria-labelledby="titre-coachs" className="bg-noir text-blanc">
+      <div className="grid md:grid-cols-2">
+        <div className="relative min-h-72">
+          <Image src="/photos/studio/duo.webp" alt="Une coach et un coureur sur une piste." fill unoptimized className="object-cover" />
+        </div>
+        <div className="px-[5.5vw] py-12 lg:py-[7vw]">
+          <TitreSection
+            id="titre-coachs"
+            surNoir
+            surtitre="Côté coach"
+            titre="Plus de temps sur le terrain"
+            intro="Fixe ton prix, ouvre tes créneaux et retrouve tes paiements au même endroit."
+          />
+          <p className="mt-5 max-w-xl text-brume">
+            Ton profil ne sera visible qu’après contrôle de ton diplôme, de ta carte professionnelle et de ton attestation d’assurance.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Bouton href="/devenir-coach" variante="blanc">Découvrir l’espace coach <Fleche /></Bouton>
+            <Bouton href="#liste-attente" variante="contour">Rejoindre la liste d&apos;attente coach</Bouton>
           </div>
-      </Conteneur>
+        </div>
+      </div>
+      <ul className="site-large grid gap-7 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        {POINTS.map((point) => (
+          <li key={point.titre} className="border-t border-gris pt-5">
+            <h3 className="text-xl font-bold">{point.titre}</h3>
+            <p className="mt-3 text-brume">{point.texte}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

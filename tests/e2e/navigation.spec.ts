@@ -1,4 +1,9 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+async function ouvrirMenu(page: Page) {
+  const menu = page.getByRole('navigation', { name: 'Navigation principale' }).locator('summary')
+  if (await menu.isVisible()) await menu.click()
+}
 
 const EN_TETE = [
   { nom: 'Trouver un coach', href: '/coachs' },
@@ -25,6 +30,7 @@ const PIED_DE_PAGE = [
 test.describe('navigation du site', () => {
   test("l'en-tête mène à la recherche, aux pages de contenu et à la connexion", async ({ page }) => {
     await page.goto('/')
+    await ouvrirMenu(page)
     const navigation = page.getByRole('navigation', { name: 'Navigation principale' })
     for (const lien of EN_TETE) {
       await expect(navigation.getByRole('link', { name: lien.nom, exact: true })).toHaveAttribute('href', lien.href)
@@ -53,6 +59,7 @@ test.describe('navigation du site', () => {
 
   test('chaque lien de navigation fait au moins 44 px de haut', async ({ page }) => {
     await page.goto('/')
+    await ouvrirMenu(page)
     for (const zone of [page.getByRole('banner'), page.getByRole('contentinfo')]) {
       const liens = zone.getByRole('link')
       const nombre = await liens.count()
@@ -74,6 +81,7 @@ test.describe('navigation du site', () => {
     await expect(page).not.toHaveURL(/\/connexion(\?.*)?$/, { timeout: 30_000 })
 
     await page.goto('/')
+    await ouvrirMenu(page)
     const compte = page.getByRole('navigation', { name: 'Navigation principale' }).getByTestId('lien-compte')
     await expect(compte).toHaveText('Mon espace')
     await expect(compte).toHaveAttribute('href', '/espace')

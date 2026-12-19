@@ -189,7 +189,8 @@ export default async function PageFicheCoach({ params, searchParams }: Props) {
 
         <div className="mt-1 grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
           <div className="min-w-0 space-y-10 pb-10">
-            <BlocNoir className="lg:px-12 lg:py-12">
+            <BlocNoir className="relative isolate overflow-hidden lg:px-12 lg:py-12">
+              <span aria-hidden="true" className="fond-degrade absolute top-0 bottom-0 left-0 w-1.5" />
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                 <PhotoCoach nom={coach.nomAffiche} photo={coach.photo} taille={112} surNoir />
                 <div className="min-w-0">
@@ -413,11 +414,11 @@ export default async function PageFicheCoach({ params, searchParams }: Props) {
           >
             {prix ? (
               <p>
-                <span className="titre chiffres block text-5xl">{prix}</span>
+                <span className="chiffres block text-4xl font-extrabold tracking-tight">{prix}</span>
                 <span className="mt-1 block text-gris">{duree ? `la séance de ${duree}` : 'la séance'}</span>
               </p>
             ) : null}
-            <span aria-hidden="true" className="fond-degrade mt-5 block h-1.5 w-16 rounded-full" />
+            <span aria-hidden="true" className="mt-5 block border-t border-trait" />
             {prochain && jours[0] ? (
               <p className="mt-5">
                 <span className="block text-sm font-semibold text-gris">Prochain créneau</span>

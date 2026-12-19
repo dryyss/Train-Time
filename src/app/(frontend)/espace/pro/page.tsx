@@ -13,6 +13,7 @@ import {
   prenomClient,
 } from '@/components/pro/format'
 import { BlocNoir, Bouton, Carte, Pastille, TitreSection } from '@/components/ui'
+import { Banniere } from '@/components/ui/Banniere'
 import { LIBELLES_METIER } from '@/lib/coachs'
 import { formaterHeure, formaterJour } from '@/lib/creneaux'
 import { reservationsDuCoach } from '@/lib/reservations'
@@ -54,11 +55,17 @@ export default async function PageTableauDeBordPro() {
 
   return (
     <div className="space-y-10 sm:space-y-14">
-      <TitreSection
-        niveau="h1"
-        surtitre={`${coach.nomAffiche}, ${LIBELLES_METIER[coach.metier].toLowerCase()}`}
-        titre="Tableau de bord"
-      />
+      <Banniere photo="court">
+        <TitreSection
+          niveau="h1"
+          surNoir
+          surtitre={`${coach.nomAffiche}, ${LIBELLES_METIER[coach.metier].toLowerCase()}`}
+          titre="Tableau de bord"
+        />
+        <Bouton href={`${CHEMIN_PRO}/seances`} className="mt-6">
+          Voir mes {mots.seances}
+        </Bouton>
+      </Banniere>
 
       {!lues.ok ? <Message type="erreur">{lues.message}</Message> : null}
 

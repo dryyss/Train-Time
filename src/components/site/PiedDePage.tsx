@@ -1,17 +1,21 @@
 import Link from 'next/link'
 
-import { Conteneur, Logo } from '@/components/ui'
+import { Logo } from '@/components/ui'
 
 import { GROUPES_PIED_DE_PAGE, lienCompte } from './navigation'
 
-const CLASSES_LIEN = 'flex min-h-11 items-center text-blanc underline-offset-4 hover:underline'
+const CLASSES_LIEN = 'flex min-h-11 items-center text-sm text-brume transition-colors hover:text-orange'
 
 export async function PiedDePage() {
   const compte = await lienCompte()
 
   return (
     <footer className="mt-8 bg-noir py-12 text-blanc">
-      <Conteneur>
+      <div className="site-large">
+        <div className="mb-8 flex items-center gap-3 border-b border-white/20 pb-8">
+          <Logo variante="studio" hauteur={32} alt="" />
+          <span className="titre text-3xl">Train Time</span>
+        </div>
         <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-5">
           {GROUPES_PIED_DE_PAGE.map((groupe) => (
             <div key={groupe.titre}>
@@ -44,13 +48,12 @@ export async function PiedDePage() {
           </div>
         </nav>
         <div className="mt-10 flex items-center gap-4 border-t border-gris pt-8">
-          <Logo variante="symbole" hauteur={40} alt="" />
-          <p className="text-brume">
+          <p className="text-sm text-brume">
             <span className="font-semibold text-blanc">Train Time.</span> Site en préparation. Ouverture prévue en
             Île-de-France en 2027.
           </p>
         </div>
-      </Conteneur>
+      </div>
     </footer>
   )
 }

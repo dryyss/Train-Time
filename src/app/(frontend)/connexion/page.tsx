@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { Bouton, Carte, Conteneur, Pastille, TitreSection } from '@/components/ui'
+import { Banniere } from '@/components/ui/Banniere'
 import { cheminRetourSur, infosConnexion, lireSession, utilisateurCourant } from '@/lib/auth'
 
 import { seDeconnecter } from '../deconnexion/actions'
@@ -30,12 +31,15 @@ export default async function PageConnexion({ searchParams }: Props) {
   const infos = infosConnexion(retour)
 
   return (
-    <Conteneur className="max-w-3xl py-10 sm:py-16">
-      <TitreSection
-        niveau="h1"
-        titre="Connexion"
-        intro="Retrouve ton espace : tes réservations si tu cherches un coach, ton dossier si tu es professionnel."
-      />
+    <Conteneur className="py-8 sm:py-12">
+      <Banniere photo="ring">
+        <TitreSection
+          niveau="h1"
+          surNoir
+          titre="Connexion"
+          intro="Retrouve ton espace : tes réservations si tu cherches un coach, ton dossier si tu es professionnel."
+        />
+      </Banniere>
 
       <div className="mt-8 space-y-6">
         {session && !utilisateur ? (
@@ -70,7 +74,7 @@ export default async function PageConnexion({ searchParams }: Props) {
               {/* Balises <a> : ces adresses sont servies par le SDK Auth0, pas par une page du site. */}
               <a
                 href={infos.lienConnexion}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-noir bg-noir px-6 py-2.5 text-center font-semibold text-blanc hover:border-encre hover:bg-encre"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-orange px-6 py-3 text-center font-bold text-noir hover:bg-[#ff8647]"
               >
                 Me connecter
               </a>
@@ -86,7 +90,7 @@ export default async function PageConnexion({ searchParams }: Props) {
 
         {infos.fournisseur === 'demo' ? (
           <section aria-labelledby="titre-demo" className="space-y-4">
-            <div className="rounded-carte border-2 border-dashed border-encre bg-blanc p-5">
+            <div className="rounded-carte bg-[#ffe3d3] p-5">
               <Pastille>Démonstration</Pastille>
               <h2 id="titre-demo" className="mt-3 text-lg font-semibold">
                 Connexion de démonstration, visible seulement en développement
@@ -96,14 +100,12 @@ export default async function PageConnexion({ searchParams }: Props) {
                 jamais en production.
               </p>
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {infos.identites.map((identite) => (
                 <Carte key={identite.cle} balise="li" className="flex flex-col">
                   <p className="font-semibold">{identite.libelle}</p>
                   <p className="mt-1 text-sm break-all text-gris">{identite.email}</p>
-                  <p className="mt-1 text-sm text-gris">
-                    {identite.profil === 'coach' ? 'Pour essayer le parcours professionnel.' : 'Pour essayer le parcours élève.'}
-                  </p>
+                  <p className="mt-2 grow text-sm text-gris">{identite.aide}</p>
                   <form action={connecterEnDemonstration} className="mt-4">
                     <input type="hidden" name="identite" value={identite.cle} />
                     <input type="hidden" name="retour" value={retour} />

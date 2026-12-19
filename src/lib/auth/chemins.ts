@@ -10,6 +10,12 @@ export const CHEMINS_AUTH = {
 } as const
 
 /**
+ * En-tête de requête posé par le middleware : chemin et paramètres de la page demandée.
+ * Une mise en page ne connaît pas l'adresse de la page qu'elle entoure ; elle la lit ici pour y revenir après connexion.
+ */
+export const EN_TETE_CHEMIN = 'x-tt-chemin'
+
+/**
  * Ne garde qu'un chemin interne (« /compte », « /coachs/x?y=1 »). Tout le reste devient « / » :
  * une adresse externe dans `retour` ne doit jamais servir de redirection.
  */

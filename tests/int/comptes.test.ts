@@ -13,7 +13,13 @@ import {
 import { etatInitial } from '@/components/espace/etat'
 import { profilPourSession, utilisateurCourant } from '@/lib/auth'
 import { lireMonProfilCoach, listerMesJustificatifs } from '@/lib/coachs'
-import { VERSION_CONDITIONS, compteAConfirmer, confirmerCompte } from '@/lib/comptes'
+import {
+  VERSION_CONDITIONS,
+  compteAConfirmer,
+  confirmerCompte,
+  destinationApresBienvenue,
+  lienBienvenue,
+} from '@/lib/comptes'
 import { initialiserSports } from '@/lib/sports'
 import type { Utilisateur } from '@/payload-types'
 
@@ -54,6 +60,27 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await supprimerComptesDeTest(payload, suffixe)
+})
+
+describe('retour à la page demandée après l’écran de bienvenue', () => {
+  it('garde un chemin interne, jamais une adresse externe ni l’écran de bienvenue lui-même', () => {
+    expect(lienBienvenue('/reserver/camille-d?creneau=1')).toBe(
+      '/connexion/bienvenue?retour=%2Freserver%2Fcamille-d%3Fcreneau%3D1',
+    )
+    expect(destinationApresBienvenue('/reserver/camille-d?creneau=1')).toBe('/reserver/camille-d?creneau=1')
+
+    // Le tableau de bord est la destination par défaut : inutile de le répéter dans l'adresse.
+    for (const defaut of [undefined, null, '', '/', '/espace']) expect(lienBienvenue(defaut)).toBe('/connexion/bienvenue')
+    expect(destinationApresBienvenue(undefined)).toBe('/espace')
+
+    for (const dangereux of ['https://exemple.test/piege', '//exemple.test', '/\\exemple.test', 'javascript:alert(1)']) {
+      expect(lienBienvenue(dangereux), dangereux).toBe('/connexion/bienvenue')
+      expect(destinationApresBienvenue(dangereux), dangereux).toBe('/espace')
+    }
+    // Pas de boucle : la bienvenue ne renvoie jamais vers elle-même.
+    expect(lienBienvenue('/connexion/bienvenue?retour=%2Fespace')).toBe('/connexion/bienvenue')
+    expect(destinationApresBienvenue('/connexion/bienvenue')).toBe('/espace')
+  })
 })
 
 describe('confirmation du compte à la première connexion', () => {
@@ -239,8 +266,9 @@ describe('parcours par les actions serveur, avec la connexion de démonstration'
   })
 
   it('tant que le compte n’est pas confirmé, les actions de l’espace renvoient vers la bienvenue', async () => {
+    // L'écran de bienvenue garde la page demandée, pour y revenir une fois le compte confirmé.
     expect(await redirection(() => etape('identite', { metier: 'coach_sportif', nomAffiche: 'Trop Tôt' }))).toBe(
-      '/connexion/bienvenue',
+      '/connexion/bienvenue?retour=%2Fespace%2Fcoach%2Fprofil%2Fidentite',
     )
     expect(await lireMonProfilCoach(await moi())).toBeNull()
   })

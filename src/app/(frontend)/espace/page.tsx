@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { ETATS_DOSSIER } from '@/components/espace/statut'
 import { BlocNoir, Bouton, Carte, Conteneur, Pastille, TitreSection } from '@/components/ui'
+import { Banniere } from '@/components/ui/Banniere'
 import { lireMonProfilCoach, LIBELLES_METIER } from '@/lib/coachs'
 import { exigerCompteConfirme } from '@/lib/comptes'
 
@@ -15,11 +16,17 @@ export default async function PageTableauDeBord() {
 
   return (
     <Conteneur className="py-10 sm:py-14">
-      <TitreSection
-        niveau="h1"
-        surtitre="Ton espace"
-        titre={utilisateur.prenom ? `Bonjour ${utilisateur.prenom}` : 'Bonjour'}
-      />
+      <Banniere photo="course">
+        <TitreSection
+          niveau="h1"
+          surNoir
+          surtitre="Ton espace"
+          titre={utilisateur.prenom ? `Bonjour ${utilisateur.prenom}` : 'Bonjour'}
+        />
+        <Bouton href={estCoach ? '/espace/coach' : '/coachs'} className="mt-6">
+          {estCoach ? 'Ouvrir mon dossier' : 'Choisir une séance'}
+        </Bouton>
+      </Banniere>
 
       {coach && etat ? (
         <BlocNoir className="mt-8 lg:px-12 lg:py-12">
@@ -82,7 +89,7 @@ export default async function PageTableauDeBord() {
                 leur contrôle.
               </p>
             </div>
-            <Bouton href="/espace/coach/profil" variante="contour" className="shrink-0">
+            <Bouton href="/espace/coach/profil" variante="noir" className="shrink-0">
               Créer mon profil professionnel
             </Bouton>
           </Carte>

@@ -13,6 +13,8 @@ export type IdentiteDemo = SessionTrainTime & {
   cle: string
   /** Texte du bouton. */
   libelle: string
+  /** À quoi sert cette identité, affiché sous son nom. */
+  aide: string
   /** Indication pour l'interface. Le rôle réel vient du profil `utilisateurs`. */
   profil: 'eleve' | 'coach'
 }
@@ -25,6 +27,7 @@ export const IDENTITES_DEMO: readonly IdentiteDemo[] = [
     nom: 'Élève de démonstration',
     libelle: 'Élève de démonstration',
     profil: 'eleve',
+    aide: 'Pour chercher un coach, réserver et payer en simulation.',
   },
   {
     cle: 'eleve-bis',
@@ -33,6 +36,7 @@ export const IDENTITES_DEMO: readonly IdentiteDemo[] = [
     nom: 'Élève de démonstration bis',
     libelle: 'Élève de démonstration bis',
     profil: 'eleve',
+    aide: 'Un second élève, pour vérifier que chacun ne voit que ses réservations.',
   },
   {
     cle: 'coach',
@@ -41,6 +45,7 @@ export const IDENTITES_DEMO: readonly IdentiteDemo[] = [
     nom: 'Coach de démonstration',
     libelle: 'Coach de démonstration',
     profil: 'coach',
+    aide: 'Un professionnel déjà vérifié (après « pnpm seed:demo ») : séances, revenus, avis.',
   },
   {
     cle: 'coach-bis',
@@ -49,6 +54,27 @@ export const IDENTITES_DEMO: readonly IdentiteDemo[] = [
     nom: 'Second coach de démonstration',
     libelle: 'Second coach de démonstration',
     profil: 'coach',
+    aide: 'Un second professionnel vérifié (après « pnpm seed:demo »).',
+  },
+  // Deux coachs sans profil : pour jouer l'inscription d'un professionnel depuis le début.
+  // `pnpm seed:demo` ne leur rattache aucune fiche, contrairement aux deux coachs ci-dessus.
+  {
+    cle: 'nouveau-coach',
+    identifiant: 'demo|nouveau-coach',
+    email: 'nouveau-coach@demo.traintime.test',
+    nom: 'Nouveau coach de démonstration',
+    libelle: 'Nouveau coach de démonstration',
+    profil: 'coach',
+    aide: 'Un coach sans dossier : pour créer son profil et déposer ses justificatifs.',
+  },
+  {
+    cle: 'nouveau-coach-bis',
+    identifiant: 'demo|nouveau-coach-bis',
+    email: 'nouveau-coach-bis@demo.traintime.test',
+    nom: 'Second nouveau coach de démonstration',
+    libelle: 'Second nouveau coach de démonstration',
+    profil: 'coach',
+    aide: 'Un second coach sans dossier.',
   },
 ]
 

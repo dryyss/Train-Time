@@ -9,6 +9,7 @@ import { cx } from './cx'
  * - `symbole` : le symbole seul, lisible sur fond clair comme sur bloc noir.
  */
 const FICHIERS = {
+  studio: { src: '/logo/studio.svg', largeur: 63, hauteur: 40 },
   complet: { src: '/logo/logo.svg', largeur: 1048.4, hauteur: 892.4 },
   'complet-noir': { src: '/logo/logo-fond-noir.svg', largeur: 1048.4, hauteur: 892.4 },
   symbole: { src: '/logo/symbole.svg', largeur: 800, hauteur: 648 },

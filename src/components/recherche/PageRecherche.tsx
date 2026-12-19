@@ -1,7 +1,8 @@
 import Link from 'next/link'
 
 import { LIEN_LISTE_ATTENTE } from '@/components/contenu/liens'
-import { BlocNoir, Bouton, Carte, ChampSelection, Conteneur, Pastille } from '@/components/ui'
+import { Bouton, Carte, ChampSelection, Conteneur, Pastille } from '@/components/ui'
+import { Fleche } from '@/components/ui/Fleche'
 import { LIBELLES_METIER } from '@/lib/coachs/regles'
 import { obtenirPayload } from '@/lib/payload'
 import { rechercherCoachs, type ResultatRecherche } from '@/lib/recherche'
@@ -17,7 +18,7 @@ const TEXTES: Record<
   Mode,
   {
     pastille: string
-    titre: React.ReactNode
+    titre: string
     intro: string
     bouton: string
     un: string
@@ -28,11 +29,7 @@ const TEXTES: Record<
 > = {
   coachs: {
     pastille: 'Diplôme et carte professionnelle contrôlés',
-    titre: (
-      <>
-        Trouve ton <span className="texte-degrade">coach</span>
-      </>
-    ),
+    titre: 'Trouve ton coach',
     intro:
       'Choisis ton sport, ta ville et le lieu de la séance. Chaque coach affiché a présenté son diplôme et sa carte professionnelle, et Train Time les a contrôlés.',
     bouton: 'Chercher un coach',
@@ -43,11 +40,7 @@ const TEXTES: Record<
   },
   specialistes: {
     pastille: 'Justificatifs contrôlés',
-    titre: (
-      <>
-        Trouve un <span className="texte-degrade">spécialiste</span>
-      </>
-    ),
+    titre: 'Trouve un spécialiste',
     intro:
       'Diététiciens, psychologues et préparateurs mentaux. Choisis le métier, ta ville et le lieu du rendez-vous. Chaque professionnel affiché a présenté ses justificatifs, et Train Time les a contrôlés.',
     bouton: 'Chercher un spécialiste',
@@ -111,21 +104,21 @@ export async function PageRecherche({ mode, parametres }: { mode: Mode; parametr
   if (criteres.commune) pistes.push({ href: adresseRecherche(mode, criteres, { sans: ['ville'] }), libelle: 'Chercher sans préciser de ville' })
 
   return (
-    <Conteneur className="py-6 sm:py-10">
-      <BlocNoir className="lg:py-14">
-        <Pastille surNoir>{textes.pastille}</Pastille>
-        <h1 className="titre mt-6 max-w-4xl text-[clamp(2rem,7.4vw,4.25rem)] wrap-anywhere">{textes.titre}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-brume">{textes.intro}</p>
+    <Conteneur className="py-8 sm:py-12">
+      <div className="entree">
+        <Pastille>{textes.pastille}</Pastille>
+        <h1 className="titre mt-4 text-[clamp(2.4rem,5.4vw,5rem)]">{textes.titre}<span className="text-orange">.</span></h1>
+        <p className="mt-4 max-w-3xl text-gris">{textes.intro}</p>
         {mode === 'specialistes' ? (
           <p className="mt-4 max-w-2xl font-semibold">
             Train Time ne remplace pas un avis médical. En cas d&apos;urgence, appelle le 15 ou le 112.
           </p>
         ) : null}
-      </BlocNoir>
+      </div>
 
       <Carte className="mt-6">
         <form action={CHEMIN_PAR_MODE[mode]} method="get" role="search" aria-label={textes.bouton}>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto]">
             {mode === 'coachs' ? (
               <ChampSelection
                 id="sport"
@@ -166,18 +159,16 @@ export async function PageRecherche({ mode, parametres }: { mode: Mode; parametr
               options={LIEUX_PAR_MODE[mode]}
               defaultValue={criteres.lieu}
             />
+            <Bouton type="submit" className="self-start md:col-span-3 lg:col-span-1 lg:mt-7">{textes.bouton}<Fleche /></Bouton>
           </div>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Bouton type="submit">{textes.bouton}</Bouton>
-            {criteres.filtree ? (
-              <Link
-                href={CHEMIN_PAR_MODE[mode]}
-                className="flex min-h-11 items-center justify-center px-2 font-semibold underline underline-offset-4"
-              >
-                Effacer les filtres
-              </Link>
-            ) : null}
-          </div>
+          {criteres.filtree ? (
+            <Link
+              href={CHEMIN_PAR_MODE[mode]}
+              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-braise"
+            >
+              Effacer les filtres
+            </Link>
+          ) : null}
         </form>
       </Carte>
 
@@ -249,7 +240,7 @@ export async function PageRecherche({ mode, parametres }: { mode: Mode; parametr
                     Page {resultat.page} sur {resultat.pages}
                   </p>
                 ) : null}
-                <ul className="mt-6 grid gap-5 md:grid-cols-2">
+                <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {resultat.coachs.map((coach) => (
                     <CarteCoach key={coach.id} coach={coach} />
                   ))}

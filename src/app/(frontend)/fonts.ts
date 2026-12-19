@@ -2,17 +2,15 @@ import localFont from 'next/font/local'
 
 /**
  * Polices hébergées avec le site (aucun appel à un service extérieur).
- * Archivo italique variable (graisse 100 à 900, largeur 62 % à 125 %) pour les titres.
+ * Anton pour les grands titres de Studio.
  * Inter variable pour le texte. Licences OFL dans src/fonts/.
  */
-export const archivo = localFont({
-  src: '../../fonts/archivo-italic-variable.woff2',
-  style: 'italic',
-  weight: '100 900',
-  variable: '--font-archivo',
+export const anton = localFont({
+  src: '../../fonts/anton-latin.woff2',
+  weight: '400',
+  variable: '--font-anton',
   display: 'swap',
-  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
-  fallback: ['Arial Black', 'Arial', 'sans-serif'],
+  fallback: ['Impact', 'Arial Narrow', 'sans-serif'],
 })
 
 export const inter = localFont({

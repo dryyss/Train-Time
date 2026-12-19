@@ -27,6 +27,9 @@ async function seConnecter(page: Page, identite: string, destination: string, pr
   await page.goto(`/connexion?retour=${encodeURIComponent(destination)}`)
   await page.getByRole('button', { name: `Me connecter en tant que ${identite}`, exact: true }).click()
   await page.waitForURL((url) => url.pathname !== '/connexion')
+  // Un compte non confirmé est renvoyé vers l'écran de bienvenue un instant après : attendre la page affichée,
+  // pas seulement le changement d'adresse.
+  await expect(page.getByRole('heading', { level: 1 }).first()).not.toHaveText('Connexion', { timeout: 60_000 })
 
   if (chemin(page) === '/connexion/bienvenue') {
     const prenom = page.getByLabel('Ton prénom')

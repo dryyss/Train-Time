@@ -27,7 +27,7 @@ export function ChoixRadio({ nom, legende, options, valeurParDefaut, erreur, req
       aria-invalid={erreur ? true : undefined}
       aria-describedby={erreur ? idErreur : undefined}
     >
-      <legend className="mb-1.5 font-semibold text-encre">{legende}</legend>
+      <legend className="mb-2 text-sm font-semibold text-encre">{legende}</legend>
       <div className="grid gap-3 sm:grid-cols-2">
         {options.map((option) => {
           const id = `${nom}-${option.valeur}`
@@ -36,7 +36,7 @@ export function ChoixRadio({ nom, legende, options, valeurParDefaut, erreur, req
               key={option.valeur}
               htmlFor={id}
               className={cx(
-                'flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border bg-blanc px-4 py-3 has-checked:border-2 has-checked:border-noir',
+                'flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border bg-blanc px-4 py-3 transition-colors has-checked:border-noir has-checked:bg-[#fff2ea] has-checked:ring-1 has-checked:ring-noir',
                 erreur ? 'border-2 border-erreur' : 'border-gris',
               )}
             >

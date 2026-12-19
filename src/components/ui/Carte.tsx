@@ -13,7 +13,7 @@ export function Carte({ balise: Balise = 'div', surNoir = false, className, ...p
   return (
     <Balise
       className={cx(
-        'rounded-carte border p-6 sm:p-7',
+        'carte-studio rounded-carte border',
         surNoir ? 'border-gris text-blanc' : 'border-trait bg-blanc text-encre',
         className,
       )}

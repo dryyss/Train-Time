@@ -45,7 +45,7 @@ export function FormulaireAvis({ reservationId, professionnel, longueurCommentai
               key={note}
               htmlFor={`note-${note}`}
               className={cx(
-                'titre chiffres flex size-14 cursor-pointer items-center justify-center rounded-2xl border bg-blanc text-2xl has-checked:border-noir has-checked:bg-noir has-checked:text-blanc has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-bleu',
+                'chiffres flex size-12 cursor-pointer items-center justify-center rounded-full border bg-blanc text-lg font-bold has-checked:border-noir has-checked:bg-noir has-checked:text-blanc has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-braise',
                 etat.erreurs.note ? 'border-2 border-erreur' : 'border-gris',
               )}
             >

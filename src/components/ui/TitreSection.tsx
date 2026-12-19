@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
 import { cx } from './cx'
-import { TraitDegrade } from './TraitDegrade'
 
 type Props = {
   titre: ReactNode
@@ -14,7 +13,7 @@ type Props = {
   className?: string
 }
 
-/** En-tête de section : repère, titre en Archivo, trait dégradé, introduction. */
+/** Repère et titre partagé par les pages publiques, les comptes et la réservation. */
 export function TitreSection({
   titre,
   surtitre,
@@ -29,7 +28,7 @@ export function TitreSection({
       {surtitre ? (
         <p
           className={cx(
-            'chiffres mb-3 text-sm font-semibold tracking-wide uppercase',
+            'chiffres mb-4 flex items-center gap-3 text-xs font-bold tracking-widest uppercase before:size-2 before:shrink-0 before:rounded-full before:bg-orange',
             surNoir ? 'text-brume' : 'text-gris',
           )}
         >
@@ -41,15 +40,16 @@ export function TitreSection({
         className={cx(
           'titre',
           Niveau === 'h1'
-            ? 'text-[clamp(1.5rem,6.4vw,4rem)]'
-            : 'text-[clamp(1.6rem,5.2vw,3.25rem)]',
+            ? 'text-[clamp(2.25rem,5.4vw,5rem)]'
+            : 'text-[clamp(2rem,4vw,4.25rem)]',
         )}
       >
-        {titre}
+        {titre}{typeof titre === 'string' && !/[.?!…]$/.test(titre) ? (
+          <span aria-hidden="true" className="text-orange after:content-['.']" />
+        ) : null}
       </Niveau>
-      <TraitDegrade className="mt-5" />
       {intro ? (
-        <p className={cx('mt-5 text-lg', surNoir ? 'text-brume' : 'text-gris')}>{intro}</p>
+        <p className={cx('mt-4 max-w-2xl text-base sm:text-lg', surNoir ? 'text-brume' : 'text-gris')}>{intro}</p>
       ) : null}
     </div>
   )

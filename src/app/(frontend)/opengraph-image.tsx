@@ -13,13 +13,12 @@ export const alt = 'Train Time : le bon coach, au bon créneau, au bon endroit'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-const DEGRADE =
-  'linear-gradient(100deg, #0ED2E8 0%, #2388FA 22%, #7E25F7 45%, #D31BC3 65%, #E93295 82%, #FF9A3D 100%)'
+const DEGRADE = 'linear-gradient(105deg, #ff4926 4%, #ff7826 60%, #ffae36 100%)'
 
 export default async function ImageDePartage() {
   const [police, symbole] = await Promise.all([
     readFile(join(process.cwd(), 'src/app/(frontend)/_polices/archivo-titre-900-italique.ttf')),
-    readFile(join(process.cwd(), 'public/logo/symbole.svg'), 'base64'),
+    readFile(join(process.cwd(), 'public/logo/studio.svg'), 'base64'),
   ])
 
   return new ImageResponse(
@@ -39,7 +38,7 @@ export default async function ImageDePartage() {
       >
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img src={`data:image/svg+xml;base64,${symbole}`} width={123} height={100} />
+          <img src={`data:image/svg+xml;base64,${symbole}`} width={126} height={80} />
           <div style={{ display: 'flex', marginLeft: 24, fontSize: 44 }}>TRAIN TIME</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>

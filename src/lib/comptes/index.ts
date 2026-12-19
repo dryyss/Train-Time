@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 
-import { exigerUtilisateur } from '@/lib/auth'
+import { cheminRetourSur, exigerUtilisateur } from '@/lib/auth'
 import { obtenirPayload } from '@/lib/payload'
 import type { Utilisateur } from '@/payload-types'
 
@@ -27,6 +27,22 @@ export {
 export const CHEMIN_BIENVENUE = '/connexion/bienvenue'
 
 /**
+ * Adresse de l'écran de bienvenue, avec la page à rouvrir une fois le compte confirmé.
+ * Seul un chemin interne est gardé ; le tableau de bord, destination par défaut, n'est pas répété.
+ */
+export function lienBienvenue(retour?: string | null): string {
+  const chemin = cheminRetourSur(retour)
+  if (chemin === '/' || chemin === '/espace' || chemin.startsWith(CHEMIN_BIENVENUE)) return CHEMIN_BIENVENUE
+  return `${CHEMIN_BIENVENUE}?retour=${encodeURIComponent(chemin)}`
+}
+
+/** Où aller après la bienvenue : la page demandée si elle est sûre, sinon le tableau de bord. */
+export function destinationApresBienvenue(retour?: string | null): string {
+  const chemin = cheminRetourSur(retour)
+  return chemin === '/' || chemin.startsWith(CHEMIN_BIENVENUE) ? '/espace' : chemin
+}
+
+/**
  * Version des conditions d'utilisation acceptées. Les conditions sont un brouillon à valider par un avocat :
  * à la publication du texte définitif, changer cette valeur et redemander l'accord.
  */
@@ -49,7 +65,7 @@ export function compteAConfirmer(
  */
 export async function exigerCompteConfirme(retour: string = '/espace'): Promise<Utilisateur> {
   const utilisateur = await exigerUtilisateur(retour)
-  if (compteAConfirmer(utilisateur)) redirect(CHEMIN_BIENVENUE)
+  if (compteAConfirmer(utilisateur)) redirect(lienBienvenue(retour))
   return utilisateur
 }
 

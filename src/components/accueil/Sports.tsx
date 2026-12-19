@@ -1,89 +1,54 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Conteneur, TitreSection } from '@/components/ui'
-
-/** Exemples de disciplines, pour situer. Aucune n'est encore disponible. */
-const EXEMPLES = [
-  'Musculation',
-  'Course à pied',
-  'Boxe',
-  'Yoga',
-  'Natation',
-  'Tennis',
-  'Pilates',
-  'Escalade',
-  'Danse',
-  'Arts martiaux',
-] as const
+import { Fleche } from '@/components/ui/Fleche'
 
 const AMBIANCES = [
-  { src: '/photos/sport-course.jpg', nom: 'Course à pied' },
-  { src: '/photos/sport-boxe.jpg', nom: 'Boxe' },
-  { src: '/photos/sport-muscu.jpg', nom: 'Musculation' },
-  { src: '/photos/sport-yoga.jpg', nom: 'Yoga' },
-  { src: '/photos/lieu-exterieur.jpg', nom: 'En extérieur' },
-  { src: '/photos/lieu-salle.jpg', nom: 'En salle' },
+  { photo: 'boxe', nom: 'Boxe anglaise', slug: 'boxe-anglaise' },
+  { photo: 'tennis', nom: 'Tennis', slug: 'tennis' },
+  { photo: 'musculation', nom: 'Musculation', slug: 'musculation' },
+  { photo: 'yoga', nom: 'Yoga', slug: 'yoga' },
+  { photo: 'course', nom: 'Running', slug: 'course-a-pied' },
 ] as const
 
 export function Sports() {
-  const bande = [...AMBIANCES, ...AMBIANCES]
-
   return (
-    <section id="sports" aria-labelledby="titre-sports" className="scroll-mt-6 overflow-hidden bg-noir py-14 text-blanc sm:py-20">
-      <Conteneur>
-        <TitreSection
-          id="titre-sports"
-          surNoir
-          surtitre="Du débutant au compétiteur"
-          titre="Tous les sports"
-          intro="Train Time est pensé pour tous les sports, y compris les disciplines rares, et pour tous les niveaux."
-        />
-      </Conteneur>
-
-      <div className="rail-sports relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_5%,black_95%,transparent)]">
-        <ul className="bande-sports flex w-max gap-3 px-4 hover:[animation-play-state:paused] sm:px-6" aria-hidden="true">
-          {bande.map((photo, index) => (
-            <li key={`${photo.nom}-${index}`} className="relative h-80 w-56 shrink-0 overflow-hidden rounded-carte sm:h-96 sm:w-64">
-              <Image src={photo.src} alt="" fill sizes="16rem" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-              <p className="titre absolute inset-x-4 bottom-4 text-2xl">{photo.nom}</p>
-            </li>
-          ))}
-        </ul>
+    <section id="sports" aria-labelledby="titre-sports" className="site-large py-[clamp(39px,4.4vw,80px)]">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+        <h2 id="titre-sports" className="titre text-[clamp(27px,7.4vw,42px)] md:text-[clamp(39px,4vw,72px)]">
+          Choisis ton sport<span className="text-orange">.</span>
+        </h2>
+        <Link href="/sports" className="flex min-h-11 items-center gap-1 border-b text-xs font-semibold hover:text-braise sm:gap-3 sm:text-sm">
+          Tous les sports <Fleche />
+        </Link>
       </div>
-
-      <Conteneur>
-        <p className="mt-4 text-sm text-brume">Images d&apos;ambiance. Aucune séance n&apos;est encore réservable.</p>
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {EXEMPLES.map((sport) => (
-            <li key={sport}>
-              <Link
-                href="#liste-attente"
-                className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-4 font-semibold hover:border-blanc hover:bg-white/10"
-              >
-                {sport}
-              </Link>
-            </li>
-          ))}
-          <li>
+      <ul className="flex snap-x snap-mandatory gap-[clamp(12px,1.3vw,26px)] overflow-x-auto pb-2 max-[900px]:-mr-[4vw] max-[900px]:pr-[4vw] min-[901px]:grid min-[901px]:grid-cols-5">
+        {AMBIANCES.map(({ nom, slug, photo }) => (
+          <li key={slug} className="shrink-0 snap-start max-[901px]:w-[clamp(180px,53vw,250px)]">
             <Link
-              href="#liste-attente"
-              className="inline-flex min-h-11 items-center rounded-full border border-dashed border-brume px-4 text-brume hover:border-blanc hover:text-blanc"
+              href={`/coachs?sport=${slug}`}
+              className="group relative isolate flex aspect-[0.87] items-end overflow-hidden rounded-carte bg-noir p-[clamp(14px,1.45vw,28px)] text-blanc focus-visible:outline-offset-[-5px]"
             >
-              et ton sport
+              <Image
+                src={`/photos/studio/${photo}.webp`}
+                alt=""
+                fill
+                unoptimized
+                className="absolute -z-10 object-cover object-[76%_center] transition-transform duration-700 motion-safe:group-hover:scale-105"
+              />
+              <span className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 to-transparent to-60%" />
+              <span className="absolute top-4 right-4 grid size-9 place-items-center rounded-full border border-white/50 bg-black/20 backdrop-blur-sm group-hover:bg-orange group-hover:text-noir">
+                <Fleche />
+              </span>
+              <span className="titre text-[clamp(21px,1.9vw,34px)]">{nom}</span>
             </Link>
           </li>
-        </ul>
-        <p className="mt-6 max-w-2xl text-brume">
-          Ce sont des exemples : aucun sport n&apos;est encore réservable. Au lancement, l&apos;effort portera sur
-          quelques disciplines très demandées à Paris et en petite couronne, pour que chaque recherche renvoie
-          plusieurs coachs. La liste réelle dépendra des coachs inscrits.
-        </p>
-        <p className="mt-3 max-w-2xl text-brume">
-          Indique ton sport dans le formulaire pour être prévenu quand il sera proposé.
-        </p>
-      </Conteneur>
+        ))}
+      </ul>
+      <p className="mt-3 text-sm text-gris">
+        Ouverture prévue en septembre 2027 en Île-de-France. Ton sport manque ?{' '}
+        <Link href="#liste-attente" className="font-semibold underline underline-offset-4">Indique-le sur la liste d’attente.</Link>
+      </p>
     </section>
   )
 }

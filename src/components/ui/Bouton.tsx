@@ -4,11 +4,12 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { cx } from './cx'
 
 /**
- * - `noir` : bouton principal sur fond clair.
+ * - `accent` : action principale Studio.
+ * - `noir` : action contrastée sur fond clair.
  * - `blanc` : bouton principal sur bloc noir.
  * - `contour` : bouton secondaire, il prend la couleur du texte qui l'entoure.
  */
-type Variante = 'noir' | 'blanc' | 'contour'
+type Variante = 'accent' | 'noir' | 'blanc' | 'contour'
 
 type Commun = {
   variante?: Variante
@@ -23,10 +24,11 @@ type PropsBouton = Commun & Omit<ComponentPropsWithoutRef<'button'>, 'className'
 type PropsLien = Commun & Omit<ComponentPropsWithoutRef<'a'>, 'className' | 'children' | 'href'> & { href: string }
 
 const BASE =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 px-6 py-2.5 text-center text-base leading-tight font-semibold transition-colors'
+  'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border px-6 py-3 text-center text-[0.9375rem] leading-tight font-bold tracking-tight transition-colors'
 
 const VARIANTES: Record<Variante, string> = {
-  noir: 'border-noir bg-noir text-blanc hover:border-encre hover:bg-encre',
+  accent: 'border-transparent bg-orange text-noir hover:bg-[#ff8647]',
+  noir: 'border-noir bg-noir text-blanc hover:bg-neutral-800',
   blanc: 'border-blanc bg-blanc text-noir hover:border-fond hover:bg-fond',
   contour: 'border-current bg-transparent hover:bg-current/10',
 }
@@ -44,7 +46,7 @@ function Indicateur() {
 
 /** Bouton d'action : `<button>` par défaut, lien quand `href` est fourni. Hauteur minimale 48 px. */
 export function Bouton(props: PropsBouton | PropsLien) {
-  const { variante = 'noir', enCours = false, pleineLargeur = false, className, children } = props
+  const { variante = 'accent', enCours = false, pleineLargeur = false, className, children } = props
   const classes = cx(BASE, VARIANTES[variante], INACTIF, pleineLargeur && 'w-full', className)
 
   if (props.href !== undefined) {

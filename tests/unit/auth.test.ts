@@ -69,9 +69,16 @@ describe('choix du fournisseur de connexion', () => {
 })
 
 describe('session de démonstration', () => {
-  it('propose quatre identités clairement fictives', async () => {
+  it('propose six identités clairement fictives', async () => {
     const { IDENTITES_DEMO } = await import('@/lib/auth/demo')
-    expect(IDENTITES_DEMO.map((identite) => identite.cle)).toEqual(['eleve', 'eleve-bis', 'coach', 'coach-bis'])
+    expect(IDENTITES_DEMO.map((identite) => identite.cle)).toEqual([
+      'eleve',
+      'eleve-bis',
+      'coach',
+      'coach-bis',
+      'nouveau-coach',
+      'nouveau-coach-bis',
+    ])
     for (const identite of IDENTITES_DEMO) {
       expect(identite.email).toMatch(/@demo\.traintime\.test$/)
       expect(identite.nom).toMatch(/démonstration/)

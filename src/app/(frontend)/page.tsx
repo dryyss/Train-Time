@@ -24,8 +24,8 @@ export default function Accueil() {
     <>
       <JsonLd donnees={organisationEtSite()} />
       <Promesse />
-      <CommentCaMarche />
       <Sports />
+      <CommentCaMarche />
       <Lieux />
       <Confiance />
       <ProgrammeDuo />

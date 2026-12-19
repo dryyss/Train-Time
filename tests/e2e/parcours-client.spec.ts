@@ -26,6 +26,9 @@ async function seConnecter(page: Page, destination: string): Promise<void> {
   await page.goto(`/connexion?retour=${encodeURIComponent(destination)}`)
   await page.getByRole('button', { name: `Me connecter en tant que ${ELEVE}`, exact: true }).click()
   await page.waitForURL((url) => url.pathname !== '/connexion')
+  // Un compte non confirmé est renvoyé vers l'écran de bienvenue un instant après : attendre la page affichée,
+  // pas seulement le changement d'adresse.
+  await expect(page.getByRole('heading', { level: 1 }).first()).not.toHaveText('Connexion', { timeout: 60_000 })
 
   if (chemin(page) === '/connexion/bienvenue') {
     const prenom = page.getByLabel('Ton prénom')
@@ -37,7 +40,8 @@ async function seConnecter(page: Page, destination: string): Promise<void> {
     await page.getByRole('radio', { name: /Je cherche un coach/ }).check()
     await page.getByRole('button', { name: 'Ouvrir mon espace' }).click()
     await page.waitForURL((url) => url.pathname !== '/connexion/bienvenue')
-    await page.goto(destination)
+    // Une fois le compte confirmé, l'élève revient à la page demandée avant la connexion, pas au tableau de bord.
+    expect(chemin(page), 'retour à la page demandée après la bienvenue').toBe(new URL(destination, 'http://local').pathname)
   }
 }
 
@@ -264,7 +268,8 @@ test.describe('parcours client : réservation', () => {
 
     // Le reçu s'appelle « reçu », jamais « facture ».
     await page.getByRole('link', { name: 'Voir le reçu' }).click()
-    await expect(page.getByRole('heading', { level: 1, name: 'Reçu de paiement' })).toBeVisible()
+    // Première ouverture de la page : le serveur de test la compile à la demande.
+    await expect(page.getByRole('heading', { level: 1, name: 'Reçu de paiement' })).toBeVisible({ timeout: 60_000 })
     await expect(page.getByRole('article')).toContainText('55 €')
     await expect(page.getByRole('article')).toContainText('ne vaut pas facture')
 

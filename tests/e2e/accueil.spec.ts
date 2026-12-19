@@ -4,8 +4,8 @@ import { sansDefilementHorizontal } from './aides'
 
 const SECTIONS = [
   'titre-promesse',
-  'comment-ca-marche',
   'sports',
+  'comment-ca-marche',
   'lieux',
   'confiance',
   'programme-duo',
@@ -20,8 +20,23 @@ test.describe("page d'accueil", () => {
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
     await expect(page.locator('h1')).toHaveCount(1)
-    await expect(page.locator('h1')).toContainText('Le bon coach, au bon créneau, au bon endroit')
+    await expect(page.locator('h1')).toHaveText('Ton coach. Ton rythme.')
+    await expect(page.locator('[aria-labelledby="titre-promesse"]')).toContainText('au bon créneau, au bon endroit')
     await expect(page).toHaveTitle('Train Time : trouve un coach sportif vérifié en Île-de-France')
+  })
+
+  test('les photos changent à la demande et les cartes ouvrent la recherche filtrée', async ({ page }) => {
+    await page.goto('/')
+    const photos = page.getByRole('group', { name: 'Photos des disciplines' })
+    await expect(photos).toContainText('Course à pied')
+    await photos.getByRole('button', { name: 'Sport précédent' }).click()
+    await expect(photos).toContainText('Tennis')
+    await photos.getByRole('button', { name: 'Sport suivant' }).click()
+    await expect(photos).toContainText('Course à pied')
+    await page.locator('#sports').getByRole('link', { name: 'Tennis' }).click()
+    // La première ouverture compile la recherche à la demande sur le serveur de développement.
+    await expect(page).toHaveURL(/\/coachs\?sport=tennis$/, { timeout: 30_000 })
+    await expect(page.locator('select[name="sport"]')).toHaveValue('tennis')
   })
 
   test('les dix sections sont présentes, dans le bon ordre', async ({ page }) => {

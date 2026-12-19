@@ -6,7 +6,7 @@ import { PiedDePage } from '@/components/site/PiedDePage'
 import { urlDuSite } from '@/lib/env'
 
 import { DESCRIPTION_PAR_DEFAUT, NOM_DU_SITE, siteIndexable, TITRE_PAR_DEFAUT } from './_contenu/site'
-import { archivo, inter } from './fonts'
+import { anton, inter } from './fonts'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -28,14 +28,14 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#101010',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${archivo.variable} ${inter.variable}`}>
+    <html lang="fr" className={`${anton.variable} ${inter.variable}`}>
       <body>
         <a
           href="#contenu"

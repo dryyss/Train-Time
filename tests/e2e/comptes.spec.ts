@@ -11,8 +11,10 @@ import { sansDefilementHorizontal } from './aides'
  * dans son état final. Une identité par projet : les deux projets jouent le parcours complet sur une base neuve.
  */
 const IDENTITES: Record<string, string> = {
-  ordinateur: 'Coach de démonstration',
-  telephone: 'Second coach de démonstration',
+  // Des coachs sans fiche : les deux coachs de démonstration vérifiés (`pnpm seed:demo`) restent intacts
+  // pour les parcours client et professionnel.
+  ordinateur: 'Nouveau coach de démonstration',
+  telephone: 'Second nouveau coach de démonstration',
 }
 
 const EN_ATTENTE = "Ton dossier est en cours de vérification. Tu n'es pas encore visible."
@@ -82,7 +84,7 @@ test.describe('comptes et dossier professionnel', () => {
   let identite: string
 
   test.beforeEach(({}, testInfo) => {
-    identite = IDENTITES[testInfo.project.name] ?? 'Coach de démonstration'
+    identite = IDENTITES[testInfo.project.name] ?? 'Nouveau coach de démonstration'
   })
 
   test("l'espace renvoie vers la connexion sans session", async ({ page }) => {
@@ -112,7 +114,8 @@ test.describe('comptes et dossier professionnel', () => {
 
     // Tant que le compte n'est pas confirmé, tout l'espace renvoie vers l'écran de bienvenue.
     await page.goto('/espace/coach')
-    await expect(page).toHaveURL(/\/connexion\/bienvenue$/, { timeout: 60_000 })
+    // L'écran de bienvenue garde la page demandée, pour y revenir une fois le compte confirmé.
+    await expect(page).toHaveURL(/\/connexion\/bienvenue\?retour=%2Fespace%2Fcoach$/, { timeout: 60_000 })
     await expect(page.getByRole('heading', { level: 1, name: 'Bienvenue' })).toBeVisible()
     await sansDefilementHorizontal(page)
 
@@ -133,7 +136,7 @@ test.describe('comptes et dossier professionnel', () => {
     // Les valeurs saisies sont conservées.
     await expect(page.getByLabel('Ton prénom')).toHaveValue('Alex')
     await expect(page.getByLabel('Je suis coach ou spécialiste')).toBeChecked()
-    await expect(page).toHaveURL(/\/connexion\/bienvenue$/)
+    await expect(page).toHaveURL(/\/connexion\/bienvenue\?retour=%2Fespace%2Fcoach$/)
 
     await majeur.check()
     await conditions.check()

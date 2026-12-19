@@ -25,7 +25,7 @@ export function PhotoCoach({ nom, photo, taille = 72, surNoir = false, className
         width={taille}
         height={taille}
         style={style}
-        className={cx('shrink-0 rounded-2xl object-cover', className)}
+        className={cx('shrink-0 rounded-full object-cover', className)}
       />
     )
   }
@@ -34,8 +34,8 @@ export function PhotoCoach({ nom, photo, taille = 72, surNoir = false, className
       aria-hidden="true"
       style={{ ...style, fontSize: Math.round(taille * 0.36) }}
       className={cx(
-        'titre flex shrink-0 items-center justify-center rounded-2xl',
-        surNoir ? 'bg-blanc text-noir' : 'bg-noir text-blanc',
+        'flex shrink-0 items-center justify-center rounded-full font-titre uppercase',
+        surNoir ? 'bg-orange text-noir' : 'bg-noir text-blanc',
         className,
       )}
     >

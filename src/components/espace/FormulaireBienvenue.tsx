@@ -16,7 +16,16 @@ const ORDRE = [
   ['profil', 'profil-eleve'],
 ] as const
 
-export function FormulaireBienvenue({ email, initial }: { email: string; initial: EtatFormulaire }) {
+export function FormulaireBienvenue({
+  email,
+  retour,
+  initial,
+}: {
+  email: string
+  /** Page à rouvrir après la confirmation. Revérifiée côté serveur. */
+  retour: string
+  initial: EtatFormulaire
+}) {
   const [etat, envoyer, enCours] = useActionState(confirmerMonCompte, initial)
   const message = useFocusErreur(etat, ORDRE)
   const { erreurs } = etat
@@ -24,6 +33,7 @@ export function FormulaireBienvenue({ email, initial }: { email: string; initial
   return (
     <form action={envoyer} noValidate className="space-y-5">
       <MessageFormulaire etat={etat} reference={message} />
+      <input type="hidden" name="retour" value={retour} />
 
       <p className="text-sm text-gris">
         Tu es connecté avec l&apos;adresse <span className="font-semibold break-all text-encre">{email}</span>.

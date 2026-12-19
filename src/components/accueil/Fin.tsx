@@ -3,21 +3,18 @@ import Link from 'next/link'
 import { QUESTIONS_ACCUEIL } from '@/app/(frontend)/_contenu/questions'
 import { QuestionsRepliables } from '@/components/faq/QuestionsRepliables'
 import { FormulaireListeAttente } from '@/components/liste-attente/FormulaireListeAttente'
-import { BlocNoir, Carte, Conteneur, TitreSection } from '@/components/ui'
+import { BlocNoir, Bouton, Carte, Conteneur, TitreSection } from '@/components/ui'
+import { Fleche } from '@/components/ui/Fleche'
 
 export function QuestionsAccueil() {
   return (
-    <section id="questions" aria-labelledby="titre-questions" className="scroll-mt-6 py-10 sm:py-14">
-      <Conteneur>
-        <TitreSection
-          id="titre-questions"
-          surtitre="Réponses courtes"
-          titre="Questions fréquentes"
-          intro="Les questions qui reviennent le plus, côté élèves et côté coachs."
-        />
-        <div className="mt-10">
-          <QuestionsRepliables questions={QUESTIONS_ACCUEIL} />
-        </div>
+    <section id="questions" aria-labelledby="titre-questions" className="site-large grid gap-8 py-12 md:grid-cols-[2fr_3fr] md:py-20">
+      <div>
+        <h2 id="titre-questions" className="titre text-[clamp(2rem,4vw,4.25rem)]">Des questions<span className="text-orange"> ?</span></h2>
+        <Bouton href="#liste-attente" className="mt-6">Rejoindre la liste <Fleche /></Bouton>
+      </div>
+      <div>
+        <QuestionsRepliables questions={QUESTIONS_ACCUEIL} />
         <p className="mt-6">
           <Link
             href="/questions-frequentes"
@@ -26,7 +23,7 @@ export function QuestionsAccueil() {
             Lire toutes les questions fréquentes
           </Link>
         </p>
-      </Conteneur>
+      </div>
     </section>
   )
 }

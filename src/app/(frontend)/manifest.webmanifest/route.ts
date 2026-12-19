@@ -17,10 +17,10 @@ const MANIFESTE: MetadataRoute.Manifest = {
   display: 'standalone',
   // Couleurs du thème (globals.css) : fond clair et noir.
   background_color: '#f4f3ef',
-  theme_color: '#000000',
+  theme_color: '#101010',
   icons: [
-    { src: '/logo/logo-icon.svg', sizes: 'any', type: 'image/svg+xml' },
-    { src: '/logo/logo-icon.png', sizes: '192x192', type: 'image/png' },
+    { src: '/logo/studio-icon.svg', sizes: 'any', type: 'image/svg+xml' },
+    { src: '/logo/studio-icon.png', sizes: '192x192', type: 'image/png' },
   ],
 }
 

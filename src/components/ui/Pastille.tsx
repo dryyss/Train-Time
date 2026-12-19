@@ -14,12 +14,12 @@ export function Pastille({ children, surNoir = false, className }: Props) {
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-semibold',
-        surNoir ? 'border-brume text-blanc' : 'border-encre text-encre',
+        'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold tracking-wide',
+        surNoir ? 'border-white/35 bg-black/40 text-blanc' : 'border-transparent bg-[#ffe3d3] text-[#863412]',
         className,
       )}
     >
-      <span aria-hidden="true" className="fond-degrade size-2 shrink-0 rounded-full" />
+      <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-orange" />
       {children}
     </span>
   )

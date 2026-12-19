@@ -11,8 +11,7 @@ type Props = {
 }
 
 /**
- * Sous-menu de l'espace professionnel, en onglets soulignés pour ne pas se confondre avec la navigation
- * de l'espace (en pastilles). Les liens passent à la ligne sur un petit écran : rien n'est caché.
+ * Sous-menu professionnel en pastilles, distinct des onglets de l'espace.
  */
 export function NavigationPro({ libelleSeances }: Props) {
   const chemin = usePathname()
@@ -27,7 +26,7 @@ export function NavigationPro({ libelleSeances }: Props) {
 
   return (
     <nav aria-label="Espace professionnel">
-      <ul className="flex flex-wrap gap-x-5 gap-y-1 border-b border-trait">
+      <ul className="flex flex-wrap gap-2">
         {liens.map((lien) => {
           const actif = lien.exact ? chemin === lien.href : chemin === lien.href || chemin.startsWith(`${lien.href}/`)
           return (
@@ -36,8 +35,8 @@ export function NavigationPro({ libelleSeances }: Props) {
                 href={lien.href}
                 aria-current={actif ? 'page' : undefined}
                 className={cx(
-                  'flex min-h-11 items-center border-b-4 px-1 font-semibold transition-colors',
-                  actif ? 'border-noir text-encre' : 'border-transparent text-gris hover:border-trait hover:text-encre',
+                  'flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors',
+                  actif ? 'border-noir bg-noir text-blanc' : 'border-trait bg-blanc text-encre hover:border-orange',
                 )}
               >
                 {lien.libelle}

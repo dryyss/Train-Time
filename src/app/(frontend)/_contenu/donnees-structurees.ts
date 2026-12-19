@@ -16,7 +16,7 @@ export function organisationEtSite() {
         '@id': organisation,
         name: NOM_DU_SITE,
         url: adresseAbsolue('/'),
-        logo: adresseAbsolue('/logo/logo-icon.png'),
+        logo: adresseAbsolue('/logo/studio-icon.png'),
         description:
           'Plateforme de mise en relation entre élèves et coachs sportifs vérifiés. Ouverture prévue en Île-de-France en septembre 2027.',
       },

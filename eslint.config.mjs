@@ -26,7 +26,9 @@ const eslintConfig = [
   {
     ignores: [
       '.next/',
+      '.next-build/',
       '.next-e2e/',
+      'train-time-studio/',
       'node_modules/',
       'logo/',
       'playwright-report/',

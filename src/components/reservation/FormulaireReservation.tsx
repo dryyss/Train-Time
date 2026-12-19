@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useEffect, useMemo, useState } from 'react'
+import { startTransition, useActionState, useEffect, useMemo, useState } from 'react'
 
 import { reserverEtPayer } from '@/app/(frontend)/reserver/actions'
 import { MessageFormulaire, useFocusErreur } from '@/components/espace/MessageFormulaire'
@@ -104,8 +104,19 @@ export function FormulaireReservation(props: Props) {
   }
 
   return (
-    <form action={envoyer} noValidate className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-      <div className="min-w-0 space-y-8">
+    <form
+      action={envoyer}
+      // Avec JavaScript, l'envoi passe par ici : React ne remet alors pas le formulaire à zéro, et le sport, le jour,
+      // l'heure et le lieu restent choisis après une erreur. Sans JavaScript, `action` suffit.
+      onSubmit={(evenement) => {
+        evenement.preventDefault()
+        const donnees = new FormData(evenement.currentTarget)
+        startTransition(() => envoyer(donnees))
+      }}
+      noValidate
+      className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start"
+    >
+      <div className="min-w-0 space-y-8 rounded-carte border border-trait bg-blanc p-5 sm:p-8">
         <MessageFormulaire etat={etat} reference={messageGeneral} />
         <input type="hidden" name="slug" value={coach.slug} />
         {props.code ? <input type="hidden" name="code" value={props.code} /> : null}
@@ -155,7 +166,7 @@ export function FormulaireReservation(props: Props) {
                 <label
                   key={creneau.debut}
                   className={cx(
-                    'chiffres flex min-h-12 min-w-20 cursor-pointer items-center justify-center rounded-full border bg-blanc px-4 font-semibold has-checked:border-noir has-checked:bg-noir has-checked:text-blanc has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-bleu',
+                    'chiffres flex min-h-12 min-w-20 cursor-pointer items-center justify-center rounded-full border bg-blanc px-4 font-semibold hover:border-orange has-checked:border-noir has-checked:bg-noir has-checked:text-blanc has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-braise',
                     erreurs.debut ? 'border-2 border-erreur' : 'border-gris',
                   )}
                 >
@@ -192,7 +203,7 @@ export function FormulaireReservation(props: Props) {
                 key={propose.valeur}
                 htmlFor={`lieu-${rang}`}
                 className={cx(
-                  'flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border bg-blanc px-4 py-3 has-checked:border-2 has-checked:border-noir',
+                  'flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border bg-blanc px-4 py-3 has-checked:border-noir has-checked:bg-[#fff2ea] has-checked:ring-1 has-checked:ring-noir',
                   erreurs.lieu ? 'border-2 border-erreur' : 'border-gris',
                 )}
               >
@@ -247,10 +258,10 @@ export function FormulaireReservation(props: Props) {
         aria-labelledby="titre-recapitulatif"
         className="rounded-carte border border-trait bg-blanc p-6 lg:sticky lg:top-[calc(var(--entete)+1rem)]"
       >
-        <h2 id="titre-recapitulatif" className="titre text-xl">
+        <h2 id="titre-recapitulatif" className="titre text-3xl">
           Récapitulatif
         </h2>
-        <span aria-hidden="true" className="fond-degrade mt-3 block h-1.5 w-16 rounded-full" />
+        <span aria-hidden="true" className="fond-degrade mt-4 block h-1 w-12 rounded-full" />
         <dl className="mt-5 space-y-3">
           <div>
             <dt className="text-sm font-semibold text-gris">Avec</dt>
