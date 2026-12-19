@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/taches/quotidien", "schedule": "0 5 * * *" }]
+  "buildCommand": "pnpm migrate && pnpm seed && pnpm build",
+  "crons": [
+    {
+      "path": "/api/taches/quotidien",
+      "schedule": "0 5 * * *"
+    }
+  ]
 }

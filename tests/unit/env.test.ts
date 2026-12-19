@@ -12,6 +12,31 @@ describe('variables d’environnement', () => {
     expect(urlDuSite()).toBe('https://exemple.test')
   })
 
+  it('sur Vercel, sans adresse déclarée, prend celle de la branche (aperçu) ou du projet (production)', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', '')
+    vi.stubEnv('VERCEL_ENV', 'preview')
+    vi.stubEnv('VERCEL_BRANCH_URL', 'train-time-git-dev-exemple.vercel.app')
+    vi.stubEnv('VERCEL_URL', 'train-time-abc123-exemple.vercel.app')
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'train-time.exemple.app')
+    const { urlDuSite } = await import('@/lib/env')
+    expect(urlDuSite()).toBe('https://train-time-git-dev-exemple.vercel.app')
+
+    vi.stubEnv('VERCEL_ENV', 'production')
+    expect(urlDuSite()).toBe('https://train-time.exemple.app')
+
+    // Une adresse déclarée l'emporte toujours.
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://exemple.test')
+    expect(urlDuSite()).toBe('https://exemple.test')
+  })
+
+  it('hors de Vercel, sans adresse déclarée, reste sur l’adresse locale', async () => {
+    for (const nom of ['NEXT_PUBLIC_SITE_URL', 'VERCEL_ENV', 'VERCEL_BRANCH_URL', 'VERCEL_URL', 'VERCEL_PROJECT_PRODUCTION_URL']) {
+      vi.stubEnv(nom, '')
+    }
+    const { urlDuSite } = await import('@/lib/env')
+    expect(urlDuSite()).toBe('http://localhost:3000')
+  })
+
   it('utilise la base Docker locale quand DATABASE_URL manque en développement', async () => {
     vi.stubEnv('NODE_ENV', 'development')
     vi.stubEnv('DATABASE_URL', '')

@@ -28,7 +28,16 @@ export function secretPayload(): string {
   return 'secret-de-developpement-sans-valeur'
 }
 
-/** Adresse publique du site, sans barre finale. */
+/**
+ * Adresse publique du site, sans barre finale.
+ * `NEXT_PUBLIC_SITE_URL` l'emporte toujours. Sans elle, sur Vercel, on prend l'adresse stable fournie par
+ * la plateforme : celle du projet en production, celle de la branche pour un aperçu.
+ */
 export function urlDuSite(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
+  const declaree = process.env.NEXT_PUBLIC_SITE_URL
+  const vercel =
+    process.env.VERCEL_ENV === 'production'
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+      : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL
+  return (declaree || (vercel ? `https://${vercel}` : 'http://localhost:3000')).replace(/\/+$/, '')
 }
